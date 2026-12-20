@@ -1,0 +1,75 @@
+{
+  "term": "1268",
+  "runs": 15,
+  "facetTotal": 26376,
+  "passes": 4,
+  "history": [
+    {
+      "pass": 1,
+      "saw": 26447,
+      "added": 26447,
+      "addedWithRoom": 8470,
+      "unionAfter": 26447
+    },
+    {
+      "pass": 2,
+      "saw": 26520,
+      "added": 501,
+      "addedWithRoom": 2,
+      "unionAfter": 26948
+    },
+    {
+      "pass": 3,
+      "saw": 26494,
+      "added": 211,
+      "addedWithRoom": 0,
+      "unionAfter": 27159
+    },
+    {
+      "pass": 4,
+      "saw": 26647,
+      "added": 0,
+      "addedWithRoom": 0,
+      "unionAfter": 27159
+    }
+  ],
+  "distinctMeetings": 27159,
+  "meetingsInARealRoom": 8472,
+  "missedBySinglePass": 712,
+  "roomedMissedBySinglePass": 2,
+  "requests": 541,
+  "buckets": [
+    {
+      "slug": "1xxx",
+      "facetCount": 2598
+    },
+    {
+      "slug": "2xxx",
+      "facetCount": 2417
+    },
+    {
+      "slug": "3xxx",
+      "facetCount": 1849
+    },
+    {
+      "slug": "4xxx",
+      "facetCount": 6376
+    },
+    {
+      "slug": "5xxx",
+      "facetCount": 2286
+    },
+    {
+      "slug": "6xxx",
+      "facetCount": 2302
+    },
+    {
+      "slug": "7xxx",
+      "facetCount": 2993
+    },
+    {
+      "slug": "8xxx",
+      "facetCount": 5555
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "term": "1264",
+  "source": "https://content.osu.edu/v2/classes/search",
+  "campus": "col",
+  "sort": "catalogNumber",
+  "facetTotal": 15178,
+  "sectionsOnDisk": 15178,
+  "pagesOnDisk": 80,
+  "instructorRecordsRemoved": 16201,
+  "lastRun": {
+    "fetched": 0,
+    "requests": 1
+  },
+  "buckets": [
+    {
+      "bucket": "1xxx",
+      "facetCount": 242,
+      "bucketItems": 242,
+      "pages": 2,
+      "sections": 242,
+      "fetched": 0,
+      "cached": 2,
+      "status": "ok"
+    },
+    {
+      "bucket": "2xxx",
+      "facetCount": 563,
+      "bucketItems": 563,
+      "pages": 3,
+      "sections": 563,
+      "fetched": 0,
+      "cached": 3,
+      "status": "ok"
+    },
+    {
+      "bucket": "3xxx",
+      "facetCount": 455,
+      "bucketItems": 455,
+      "pages": 3,
+      "sections": 455,
+      "fetched": 0,
+      "cached": 3,
+      "status": "ok"
+    },
+    {
+      "bucket": "4xxx",
+      "facetCount": 3416,
+      "bucketItems": 3416,
+      "pages": 18,
+      "sections": 3416,
+      "fetched": 0,
+      "cached": 18,
+      "status": "ok"
+    },
+    {
+      "bucket": "5xxx",
+      "facetCount": 661,
+      "bucketItems": 661,
+      "pages": 4,
+      "sections": 661,
+      "fetched": 0,
+      "cached": 4,
+      "status": "ok"
+    },
+    {
+      "bucket": "6xxx",
+      "facetCount": 1781,
+      "bucketItems": 1781,
+      "pages": 9,
+      "sections": 1781,
+      "fetched": 0,
+      "cached": 9,
+      "status": "ok"
+    },
+    {
+      "bucket": "7xxx",
+      "facetCount": 2285,
+      "bucketItems": 2285,
+      "pages": 12,
+      "sections": 2285,
+      "fetched": 0,
+      "cached": 12,
+      "status": "ok"
+    },
+    {
+      "bucket": "8xxx",
+      "facetCount": 5775,
+      "bucketItems": 5775,
+      "pages": 29,
+      "sections": 5775,
+      "fetched": 0,
+      "cached": 29,
+      "status": "ok"
+    }
+  ]
+}

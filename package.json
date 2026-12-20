@@ -1,0 +1,17 @@
+{
+  "name": "roomradar",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Find an empty classroom near you at Ohio State, free for as long as you need it.",
+  "homepage": "https://github.com/Aireethebot/RoomRadar",
+  "repository": { "type": "git", "url": "https://github.com/Aireethebot/RoomRadar.git" },
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "snapshot": "node scripts/snapshot-term.mjs",
+    "stamp": "node scripts/stamp-sw.mjs",
+    "icons": "node scripts/make-icons.mjs"
+  }
+}

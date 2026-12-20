@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+<title>RoomRadar &middot; Ohio State</title>
+<meta name="description" content="Find an empty classroom near you at Ohio State, free for as long as you need it.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#07090c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
+<link rel="manifest" href="/RoomRadar/manifest.webmanifest">
+<!-- With no icon link a browser asks the ORIGIN root for /favicon.ico, which
+     belongs to another repo: a 404 on every load. -->
+<link rel="icon" href="/RoomRadar/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="apple-touch-icon" href="/RoomRadar/apple-touch-icon.png">
+<!-- The one typeface, self-hosted: privacy.html promises Vacant never loads a
+     font from anybody else. crossorigin, or the preload is fetched twice. -->
+<link rel="preload" href="/RoomRadar/fonts/public-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Deprecated everywhere, but still the only thing that puts old iOS into
+     standalone mode, and a campus runs on hand-me-down iPhones. -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RoomRadar">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- No apple-touch-startup-image tags, on purpose: owning the splash means a
+     PNG per iPhone size, and that set breaks with every new screen. -->
+<style>
+  @font-face {
+    font-family: "Public Sans";
+    src: url("/RoomRadar/fonts/public-sans-latin-wght.woff2") format("woff2");
+    font-weight: 400 800;
+    font-display: swap;
+  }
+  :root {
+    --bg: #07090c; --bg0: rgba(7, 9, 12, 0); --fg: #eef1f5; --muted: #a0a9b6; --faint: #6b7482;
+    --line: #1d232c; --field: #0d1117; --body: #c4cad3;
+    --grid: #161c24; --cls: #1e2632; --cls-fg: #c9d0d9; --free: #3a1512; --free-fg: #ff6b5c;
+    --hot: #ff4d3d; --focus: #4cc2ff; --scrim: rgba(7, 9, 12, .55);
+    --r: 6px; --r-lg: 8px;
+    --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px);
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f6f5f2; --bg0: rgba(246, 245, 242, 0); --fg: #111418; --muted: #5b6470; --faint: #7c858f;
+      --line: #dfe2e6; --field: #ffffff; --body: #2a3038;
+      --grid: #e4e6e9; --cls: #dfe2e7; --cls-fg: #2a3038; --free: #ffe3df; --free-fg: #c0291c;
+      --scrim: rgba(17, 20, 24, .25);
+      color-scheme: light;
+    }
+  }
+  /* [hidden] has to win over every display rule below. */
+  [hidden] { display: none !important; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; overflow: hidden; background: var(--bg); color: var(--fg);
+    font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+  }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  /* A heading focused on arrival is not a control, so it gets no ring. */
+  h1[tabindex="-1"]:focus-visible { outline: none; }
+  .ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .sr {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  #map { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  body.nomap #map { visibility: hidden; }
+
+  /* One line, one row: name left, facts right, nothing under it. */
+  .row, .hit, .line {
+    display: flex; align-items: center; gap: 14px; width: 100%; margin: 0;
+    padding: 0; border: 0; background: transparent; text-align: left; text-decoration: none; color: var(--fg);
+  }
+  .row .n, .hit .n, .line .n { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .u, .row .w, .hit .s, .line .s { white-space: nowrap; flex: none; }
+  /* A room's day under its row: classes as blocks, shut hours shaded, a now line. */
+  /* Room rows carry their day inline: name, strip, facts, on one shared axis. */
+  .ws { display: grid; align-items: center; column-gap: 12px; }
+  .ws > .n { grid-column: 1; grid-row: 1; }
+  .ws > .strip { grid-column: 2; grid-row: 1; }
+  .ws > .u, .ws > .s { grid-column: 3; grid-row: 1; text-align: right; }
+  .ws > .w { grid-column: 4; grid-row: 1; }
+  #rows .ws { grid-template-columns: 150px minmax(0, 1fr) 70px; column-gap: 12px; }
+  #rows .best.ws { font-size: 17px; letter-spacing: -.01em; }
+  #rows .best.ws .u { font-size: 16px; }
+  #hits .ws { grid-template-columns: 150px minmax(0, 1fr) 128px; }
+  #b-rows .ws { grid-template-columns: 52px minmax(0, 1fr); column-gap: 10px; }
+  #b-rows .hit.ws { padding: 0 16px; }
+  .strip { position: relative; height: 26px; border-radius: 5px; background: var(--line); overflow: hidden; }
+  .strip i { position: absolute; top: 0; bottom: 0; }
+  .strip .x { background: var(--bg); opacity: .55; }
+  .strip .c { background: var(--muted); border-radius: 4px; box-shadow: 0 0 0 1px var(--bg); }
+  #rows, #hits, #b-rows { position: relative; }
+  .nowline { position: absolute; width: 2px; margin-left: -1px; background: var(--hot); border-radius: 1px; pointer-events: none; z-index: 1; }
+  .rn { display: flex; gap: .28em; }
+  .rn .nb { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .rn .nn { flex: none; }
+
+  /* ------------------------------------------------------------- home */
+  .top {
+    position: fixed; left: 0; right: 0; top: 0; z-index: 2;
+    padding: calc(var(--safe-t) + 12px) 16px 40px;
+    background: linear-gradient(var(--bg), var(--bg0));
+    display: flex; gap: 8px; pointer-events: none;
+  }
+  .top > * { pointer-events: auto; }
+  .field {
+    flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; height: 50px; padding: 0 14px;
+    border-radius: var(--r); background: var(--field); border: 1px solid var(--line);
+    color: var(--muted); font-size: 16px;
+  }
+  .field .ico { color: var(--fg); }
+  .sq {
+    width: 50px; height: 50px; flex: none; display: flex; align-items: center; justify-content: center;
+    border-radius: var(--r); background: var(--field); border: 1px solid var(--line); color: var(--fg); padding: 0;
+  }
+  #panel {
+    position: fixed; left: 0; right: 0; bottom: var(--bar-h, 0px); z-index: 2;
+    padding: 80px 20px calc(var(--safe-b) + 26px);
+    background: linear-gradient(var(--bg0), var(--bg) 80px);
+    pointer-events: none;
+  }
+  #rows { display: flex; flex-direction: column; gap: 6px; pointer-events: auto; }
+  #rows .best { padding: 8px 0 14px; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+  #rows .best .u { font-size: 17px; font-weight: 700; letter-spacing: 0; color: var(--hot); }
+  #rows .best .w { width: 44px; text-align: right; font-size: 17px; font-weight: 700; letter-spacing: 0; }
+  #rows .best.none { font-size: 19px; font-weight: 700; }
+  #rows .best .u.quiet { color: var(--muted); font-size: 15px; font-weight: 500; }
+  #rows .alt { min-height: 44px; font-size: 16px; font-weight: 500; }
+  #rows .alt .u, #rows .alt .w { color: var(--muted); font-size: 15px; }
+  #rows .alt .w { width: 44px; text-align: right; }
+  #rows .line { height: 30px; color: var(--muted); font-size: 14px; }
+  #rows .line .s { color: var(--fg); font-weight: 600; }
+  #home:not(.ready):not(.failed) #rows:empty::before {
+    content: ""; display: block; height: 30px; width: 55%; border-radius: var(--r); background: var(--line); opacity: .6;
+  }
+
+  /* ------------------------------------------------------------- pages */
+  .page {
+    position: fixed; inset: 0; z-index: 3; background: var(--bg);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  .scroll::-webkit-scrollbar { width: 0; }
+  .bar-top { display: flex; align-items: center; gap: 10px; padding: calc(var(--safe-t) + 12px) 16px 12px; }
+  .back {
+    width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center;
+    border-radius: var(--r); border: 1px solid var(--line); background: transparent; color: var(--fg); padding: 0;
+  }
+  .back .ico { width: 18px; height: 18px; stroke-width: 2.4; }
+  h1 { margin: 0; font-weight: 800; }
+
+  #find {
+    flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 12px 0 14px;
+    border-radius: var(--r); background: var(--field); border: 1px solid var(--line); color: var(--muted);
+  }
+  #find:focus-within { border-color: var(--focus); }
+  #find input {
+    flex: 1; min-width: 0; height: 44px; border: 0; background: transparent; color: var(--fg);
+    font-size: 16px; font-weight: 500; outline: none;
+  }
+  #find input::placeholder { color: var(--faint); }
+  #find input::-webkit-search-cancel-button { -webkit-appearance: none; }
+  .cancel { border: 0; background: transparent; color: var(--muted); font-size: 15px; font-weight: 500; padding: 12px 2px; }
+  #hits { padding: 8px 0 24px; }
+  .hit { height: 52px; padding: 0 20px; font-size: 17px; font-weight: 500; color: var(--body); }
+  .hit.room { font-weight: 600; color: var(--fg); }
+  .hit .s { font-size: 14px; font-weight: 500; color: var(--faint); }
+  .hit .s.on { color: var(--fg); }
+  .hit .s.hot { color: var(--hot); }
+  .hit.none { color: var(--fg); font-weight: 600; justify-content: center; }
+  .hit u {
+    color: var(--fg); font-weight: 700; text-decoration: underline; text-decoration-color: var(--hot);
+    text-decoration-thickness: 2px; text-underline-offset: 3px;
+  }
+
+  #building .bar-top { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; }
+  #building h1 {
+    grid-column: 2; text-align: center; padding: 0 4px; font-size: 24px; letter-spacing: -.03em; line-height: 1.1;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #b-rows { padding: 12px 0 24px; }
+  .hit.num { color: var(--fg); }
+  .hit.num .n { font-size: 18px; font-weight: 700; }
+  .hit.num.dim .n { color: var(--faint); }
+  .hit.num .s { font-size: 15px; }
+  .hit.num .s.hot { font-weight: 700; }
+
+  #room .bar-top { padding: calc(var(--safe-t) + 12px) 12px 0 8px; gap: 4px; }
+  #room .back { border: 0; }
+  #room .back .ico { width: 22px; height: 22px; }
+  #room h1 { flex: 1; min-width: 0; font-size: 26px; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #room-s { font-size: 15px; font-weight: 700; white-space: nowrap; }
+  #room-s.hot { color: var(--hot); }
+  .days { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; }
+  .days span { font-size: 16px; font-weight: 600; }
+  .step {
+    width: 44px; height: 44px; border: 0; background: transparent; color: var(--muted);
+    display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .step .ico { stroke-width: 2.4; }
+  #room-grid { margin-top: 6px; }
+  .grid { position: relative; }
+  .g-h { position: absolute; left: 0; width: 52px; text-align: right; font-size: 12px; color: var(--faint); line-height: 16px; }
+  .g-l { position: absolute; left: 64px; right: 12px; height: 1px; background: var(--grid); }
+  .g-b {
+    position: absolute; left: 70px; right: 14px; border-radius: var(--r-lg); padding: 0 12px;
+    display: flex; align-items: center; gap: 10px; font-size: 14px; overflow: hidden; white-space: nowrap;
+    background: var(--cls); color: var(--cls-fg);
+  }
+  .g-b b { font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+  .g-b span { opacity: .8; flex: none; }
+  .g-b.free { background: var(--free); color: var(--free-fg); }
+  .g-b.shut { align-items: flex-start; padding-top: 12px; }
+  .g-now { position: absolute; left: 64px; right: 12px; height: 2px; background: var(--fg); z-index: 1; }
+  .g-now::before {
+    content: ""; position: absolute; left: -5px; top: -4px; width: 10px; height: 10px; border-radius: 5px; background: var(--fg);
+  }
+  @media (forced-colors: active) {
+    .g-b { border: 1px solid CanvasText; }
+    .g-now, .g-now::before { background: CanvasText; }
+  }
+
+  #about h1 { font-size: 26px; letter-spacing: -.02em; }
+  #about-body { padding: 4px 20px 32px; }
+  .prose { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 0 0 14px; }
+  .diag {
+    margin: 0 0 14px; padding: 12px; border-radius: var(--r); background: var(--field); border: 1px solid var(--line);
+    font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  .optin { display: flex; align-items: center; gap: 10px; font-size: 14px; margin: 0 0 14px; }
+  .optin input { width: 22px; height: 22px; accent-color: var(--hot); }
+  .acts { display: flex; gap: 8px; margin: 0 0 18px; }
+  .btn {
+    display: inline-flex; align-items: center; height: 44px; padding: 0 16px; border-radius: var(--r);
+    border: 1px solid var(--line); background: var(--field); color: var(--fg); font-size: 15px; font-weight: 600; text-decoration: none;
+  }
+
+  /* ------------------------------------------------------------- menu */
+  #menu-pop { position: fixed; inset: 0; z-index: 6; background: var(--scrim); }
+  .m-panel {
+    position: absolute; right: 16px; top: calc(var(--safe-t) + 68px); min-width: 240px; padding: 6px;
+    border-radius: var(--r-lg); background: var(--field); border: 1px solid var(--line);
+    display: flex; flex-direction: column;
+  }
+  .m-item {
+    height: 44px; padding: 0 12px; border: 0; border-radius: var(--r); background: transparent;
+    text-align: left; font-size: 15px; font-weight: 500; color: var(--fg);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .row:hover .n, .hit:hover .n { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+    .hit:hover { background: var(--field); }
+    .m-item:hover, .btn:hover, .back:hover, .sq:hover, .step:hover { background: var(--line); }
+  }
+
+  /* ------------------------------------------------------------- the rail and first run */
+  #bars { position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; flex-direction: column; }
+  .bar {
+    display: flex; align-items: center; gap: 12px; padding: 12px 16px calc(var(--safe-b) + 12px);
+    background: var(--field); border-top: 1px solid var(--line); animation: bar-up .25s ease-out;
+  }
+  @keyframes bar-up { from { transform: translateY(100%); } }
+  @media (prefers-reduced-motion: reduce) { .bar { animation: none; } }
+  .bar p { margin: 0; flex: 1 1 auto; font-size: 14px; line-height: 1.35; }
+  .bar > .ico { width: 1.5em; height: 1.5em; color: var(--hot); }
+  .bar-go, .bar-x { height: 44px; min-width: 44px; border-radius: var(--r); display: flex; align-items: center; justify-content: center; }
+  .bar-go { background: var(--hot); border: 1px solid var(--hot); color: #fff; font-weight: 700; padding: 0 16px; }
+  .bar-x { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+  #cold {
+    position: fixed; inset: 0; z-index: 7; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 14px; text-align: center; background: var(--bg); padding: 24px;
+  }
+  #cold h2 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
+  #cold p { margin: 0; color: var(--muted); font-size: 15px; max-width: 22rem; }
+  #cold .opt { height: 48px; width: min(16rem, 100%); border-radius: var(--r); border: 0; background: var(--fg); color: var(--bg); font-weight: 700; }
+  .cold-say:empty { display: none; }
+  .cold-say { color: var(--hot) !important; }
+
+  /* ------------------------------------------------------------- desktop: a column beside the map */
+  @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+    .top, #panel, .page {
+      left: auto; right: 1.5rem; width: min(32rem, 40vw);
+      border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--bg);
+    }
+    .top { top: 1.5rem; padding: 12px; }
+    #panel { top: calc(1.5rem + 76px); bottom: auto; padding: 8px 20px 14px; }
+    .page { top: 1.5rem; bottom: calc(1.5rem + var(--bar-h, 0px)); }
+    .page .bar-top { padding-top: 12px; }
+    .m-panel { right: calc(1.5rem + 12px); top: calc(1.5rem + 68px); }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></symbol>
+</svg>
+
+<canvas id="map"></canvas>
+<p id="say" class="sr" aria-live="polite"></p>
+
+<section id="home" aria-label="Best room near you">
+  <div class="top">
+    <button type="button" class="field" id="q-open">
+      <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>Search buildings
+    </button>
+    <button type="button" class="sq" id="menu" aria-expanded="false" aria-controls="menu-pop" aria-label="More">
+      <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
+  </div>
+  <div id="panel"><div id="rows"></div></div>
+</section>
+
+<section id="search" class="page" hidden>
+  <div class="bar-top">
+    <form id="find" role="search">
+      <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="find-q" type="search" autocomplete="off" autocorrect="off" spellcheck="false"
+        enterkeyhint="search" placeholder="Search buildings" aria-label="Search buildings and rooms">
+    </form>
+    <button type="button" class="cancel" data-back>Cancel</button>
+  </div>
+  <div class="scroll" id="hits"></div>
+</section>
+
+<section id="building" class="page" hidden>
+  <div class="bar-top">
+    <button type="button" class="back" data-back aria-label="Back">
+      <svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>
+    </button>
+    <h1 id="building-h" tabindex="-1"></h1>
+  </div>
+  <div class="scroll" id="b-rows"></div>
+</section>
+
+<section id="room" class="page" hidden>
+  <div class="bar-top">
+    <button type="button" class="back" data-back aria-label="Back">
+      <svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>
+    </button>
+    <h1 id="room-h" tabindex="-1"></h1>
+    <span id="room-s"></span>
+  </div>
+  <div class="days">
+    <button type="button" class="step" id="day-prev" aria-label="Previous day">
+      <svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>
+    </button>
+    <span id="day-l"></span>
+    <button type="button" class="step" id="day-next" aria-label="Next day">
+      <svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>
+    </button>
+  </div>
+  <div class="scroll" id="room-grid"></div>
+</section>
+
+<section id="about" class="page" hidden>
+  <div class="bar-top">
+    <button type="button" class="back" data-back aria-label="Back">
+      <svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>
+    </button>
+    <h1 id="about-h" tabindex="-1">What RoomRadar knows</h1>
+  </div>
+  <div class="scroll" id="about-body"></div>
+</section>
+
+<!-- A disclosure, not role="menu": that role promises arrow keys the app does
+     not implement. -->
+<div id="menu-pop" hidden>
+  <div class="m-panel">
+    <button type="button" class="m-item" id="m-pick">Set starting location</button>
+    <button type="button" class="m-item" id="m-recheck">Check again</button>
+    <button type="button" class="m-item" id="m-about">What RoomRadar knows</button>
+  </div>
+</div>
+
+<!-- REMOVE AFTER ONE RELEASE. An app.js cached from before #85 reads #chips
+     first thing on load, against the new page the old worker pairs it with,
+     and throws before anything else is wired. An empty node lets that one load
+     run over nothing. Dated 2026-09-02. -->
+<div id="chips" hidden></div>
+
+<!-- The first load after this redesign can pair the page with an app.js the old
+     worker cached, which finds none of its elements. That script never sets
+     the flag below, so when the new worker takes over the page reloads once. -->
+<script>
+  navigator.serviceWorker?.addEventListener('controllerchange', () => {
+    if (window.vacantShell !== 'd') location.reload();
+  });
+</script>
+<script type="module" src="/RoomRadar/js/pwa.js"></script>
+<script type="module" src="/RoomRadar/js/app.js"></script>
+<noscript>
+  <p style="padding:2rem">Vacant needs JavaScript to rank rooms. The data it uses is at
+  <a href="https://github.com/Aireethebot/RoomRadar">github.com/Aireethebot/RoomRadar</a>.</p>
+</noscript>
+</body>
+</html>

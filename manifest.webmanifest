@@ -1,0 +1,18 @@
+{
+  "id": "/RoomRadar/",
+  "name": "RoomRadar",
+  "short_name": "RoomRadar",
+  "description": "Find an empty classroom near you at Ohio State, free for as long as you need it.",
+  "start_url": "/RoomRadar/",
+  "scope": "/RoomRadar/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#07090c",
+  "background_color": "#07090c",
+  "icons": [
+    { "src": "/RoomRadar/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/RoomRadar/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/RoomRadar/icons/icon-192-maskable.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/RoomRadar/icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
