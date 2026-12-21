@@ -1,7 +1,7 @@
 # SPIKE: does a genuinely never-scheduled room exist in our own data?
 
 **DROP.** Measured 2026-08-27 against the three committed terms.
-[Issue #30](https://github.com/EnesYilmazcode/Vacant/issues/30). Reproduce with
+[Issue #30](https://github.com/Aireethebot/RoomRadar/issues/30). Reproduce with
 `node scripts/spike-carried-rooms.mjs`, which reads only committed files and
 makes no requests.
 

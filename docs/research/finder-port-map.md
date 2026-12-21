@@ -1,6 +1,6 @@
 # Porting Finder into Vacant
 
-What to copy out of [Finder](https://github.com/EnesYilmazcode/Finder), what to change, and what
+What to copy out of ProfScout, what to change, and what
 to leave behind. Written 2026-08-26 against Finder at commit `203d4d8`.
 
 Everything numeric below was measured, not reasoned about. The commands are in
@@ -109,7 +109,7 @@ Roughly 60% of this file is reusable and it is the 60% that took the longest to 
 | `writeRefusals` | Rewrite entirely. See [Guards](#the-refusal-guard-pattern). |
 | `MIN_SUBJECTS` / `MIN_COURSES` | Replace with `MIN_ROOMS` / `MIN_BUILDINGS` / `MIN_BLOCKS`. |
 | Output shape | `{ terms: { 1268: {...} } }` becomes one file per term, `rooms-1268.json`, the way `fetch-seats.mjs` does it. The whole point of Vacant is that the phone downloads one small file, and it only ever wants the current term. Do not ship every term in one blob. |
-| `USER_AGENT` | `Vacant-rooms/1.0 (+https://github.com/EnesYilmazcode/Vacant) weekly room index`. |
+| `USER_AGENT` | `Vacant-rooms/1.0 (+https://github.com/Aireethebot/RoomRadar) weekly room index`. |
 
 **One thing to add that Finder does not have:** the meeting funnel. Measured over 3216 meetings
 from 6 fully-walked subjects:
@@ -620,7 +620,7 @@ Two things to actually do:
 2. Where a whole file comes across (`guards.mjs` above all), leave a one-line provenance comment:
 
    ```js
-   // Copied from https://github.com/EnesYilmazcode/Finder (MIT, (c) 2026 Enes Yilmaz).
+   // Copied from https://github.com/Aireethebot/ProfScout (MIT, (c) 2026 Enes Yilmaz).
    ```
 
    Not a legal requirement when both licenses are the same MIT under the same holder. It is worth it

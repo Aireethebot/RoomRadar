@@ -50,7 +50,7 @@ Use the contact address on that page rather than a person's name.
 > Happy to share what I have worked out so far if that is useful.
 >
 > Thank you,
-> Enes Yilmaz
+> Rahul Airee
 > [cell]
 > [link]
 
@@ -65,4 +65,4 @@ and do not chase it.
 Whether the weekly harvest is acceptable use. That question has no numeric safe
 harbor to ask for, only a discretionary reasonableness standard, and a written
 no is much worse than no answer. Recorded in BACKLOG.md under the decisions
-parked on Enes, and it is a different office anyway.
+parked on the owner, and it is a different office anyway.

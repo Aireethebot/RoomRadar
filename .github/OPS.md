@@ -77,8 +77,8 @@ leaves the repository perfect and the site a week behind, and no workflow in thi
 directory would see it. Catching that needs a check that runs somewhere else, on
 a schedule this repository does not own, against the deployed URL.
 
-Nobody has set one up. The obvious host is the two-hourly Claude cloud agent Enes
-already runs for the OSS issue window: it is already scheduled, already outside
+Nobody has set one up. The obvious host is a scheduled Claude cloud agent that
+already runs outside GitHub on its own schedule: it is already scheduled, already outside
 GitHub, and this is one more line in its prompt. Until someone adds it there, a
 site serving last week's data with every signal green goes unnoticed.
 

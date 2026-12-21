@@ -2,7 +2,7 @@
 // locked building on one bar of LTE who needs an answer now.
 //
 // Two caches, because the shell and the schedule change on different clocks. The
-// shell is code and it changes when Enes deploys. The schedule is 39.1 KB
+// shell is code and it changes when the owner deploys. The schedule is 39.1 KB
 // gzipped, it changes weekly, and it changes its own filename at term rollover.
 // One cache would either re-download the room index on every deploy or pin an
 // installed icon to last month's app.js forever.
@@ -88,7 +88,7 @@
 // constant understated 19.0% of walks by a minute or more and 4.7% by two or
 // more. It is warmed rather than precached with the shell, so a deploy that
 // does not touch the sidewalks does not re-fetch it, and OSU repaves on a far
-// slower clock than Enes deploys.
+// slower clock than the owner deploys.
 //
 // It read 98,246 while four modules js/app.js imports were missing from the
 // list below. They are 23,296 gzipped bytes, so the figure was measuring a list
@@ -103,7 +103,7 @@
 const SHELL_CACHE = 'vacant-shell-b4f7144';
 const DATA_CACHE = 'vacant-data-v1';
 
-// CacheStorage is per origin, not per path, and enesyilmazcode.github.io also
+// CacheStorage is per origin, not per path, and aireethebot.github.io also
 // hosts Finder and the portfolio. Without this test the activate below deleted
 // every cache on the origin that was not one of Vacant's two: measured, one
 // deploy took finder-shell-v3 and portfolio-v1 with it and
@@ -200,7 +200,7 @@ const SHELL_ASSETS = [
 //
 // data/walk-graph.json is here and not in the shell for the same reason: it is
 // OSU's sidewalk network, it changes when OSU repaves something rather than
-// when Enes deploys, and at 21 KB gzipped it is not worth re-fetching on a
+// when the owner deploys, and at 21 KB gzipped it is not worth re-fetching on a
 // deploy that did not touch it. js/app.js AWAITS it at boot, so the first
 // ranking is never the one that gets the straight-line fallback and the second
 // one the routed answer.

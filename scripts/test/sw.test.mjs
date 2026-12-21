@@ -192,7 +192,7 @@ test('activate drops the stale Vacant caches and evicts last term', () => {
 });
 
 test('a deploy never touches a neighbour project cache', () => {
-  // CacheStorage is per origin, not per path, and enesyilmazcode.github.io also
+  // CacheStorage is per origin, not per path, and aireethebot.github.io also
   // hosts Finder and the portfolio. Measured before this test existed: one
   // Vacant deploy deleted finder-shell-v3 and portfolio-v1, and
   // caches.match('/Finder/index.html') came back empty afterwards.

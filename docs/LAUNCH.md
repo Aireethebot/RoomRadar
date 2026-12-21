@@ -63,7 +63,7 @@ somebody to a locked door is worse than posting it two weeks late.
 Title: **I built a thing that finds you an empty classroom, and tells you when it
 does not know if the door is unlocked**
 
-> I am an OSU student. I made [Vacant](https://enesyilmazcode.github.io/Vacant/).
+> I am an OSU student. I made [Vacant](https://aireethebot.github.io/Vacant/).
 > It is free, unofficial, and it is not affiliated with the university.
 >
 > **What it does not know, first, because that is what matters.**
@@ -87,7 +87,7 @@ does not know if the door is unlocked**
 > The whole thing is 102 KB on first load. No account, no ads, no tracking, and
 > your location never leaves your phone.
 >
-> [Source and data notes.](https://github.com/EnesYilmazcode/Vacant)
+> [Source and data notes.](https://github.com/Aireethebot/RoomRadar)
 >
 > If it sends you to a locked door, tell me which building. That is what I most
 > need help with.
@@ -140,7 +140,7 @@ campus-wide ranking, walk time, and hours.
 
 ## The short version, for the CSE Discord or a GroupMe
 
-> Made this: [Vacant](https://enesyilmazcode.github.io/Vacant/). Tell it how long
+> Made this: [Vacant](https://aireethebot.github.io/Vacant/). Tell it how long
 > you need, it finds an empty classroom near you with the walk there already
 > subtracted. Free, no account, no tracking. It says so when it does not know if
 > the door is unlocked.

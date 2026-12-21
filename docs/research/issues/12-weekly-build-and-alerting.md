@@ -41,8 +41,8 @@ The commit step runs under `if: ${{ !cancelled() }}` so terms that cleared their
 - [ ] `scripts/check-freshness.mjs` exits 1 at `generated` older than 10 days and 0 at 10 days or younger, with an offline unit test covering both sides of the boundary
 - [ ] `stale-watch.yml` runs daily, runs the freshness check, diffs `searchableTermsV2` `strm` values against `data/terms.json`, and alerts on failure. An empty term list or a failed request exits non-zero
 - [ ] Each alert path has been fired once by a deliberate failure, and a second deliberate failure comments on the first issue instead of opening a second
-- [ ] The existing 2-hourly cloud agent fetches `https://enesyilmazcode.github.io/Vacant/data/current.json` and checks `generated`, and that check is written down in the repo
-- [ ] `GET /repos/EnesYilmazcode/Vacant/branches/main/protection` returns 404, with a comment in `rooms.yml` recording that `GITHUB_TOKEN` is not exempt from required-PR or required-check rules
+- [ ] The existing 2-hourly cloud agent fetches `https://aireethebot.github.io/Vacant/data/current.json` and checks `generated`, and that check is written down in the repo
+- [ ] `GET /repos/Aireethebot/RoomRadar/branches/main/protection` returns 404, with a comment in `rooms.yml` recording that `GITHUB_TOKEN` is not exempt from required-PR or required-check rules
 - [ ] One hand-run `workflow_dispatch` that changes a data file is followed within 10 minutes by a `pages build and deployment` run with event `dynamic`
 
 ### Notes

@@ -585,11 +585,11 @@ Concrete free options, evaluated:
 | Cloudflare Workers + KV instead of D1 | KV 100k reads/day, 1k writes/day | Write cap is too low and KV cannot aggregate. Use D1 |
 | Val Town | Generous free tier, HTTP handlers plus SQLite plus cron | Genuine runner-up. Smallest possible thing that works, one editable file in a browser. Less durable as a long-lived dependency |
 | Supabase | 500 MB Postgres, 50k MAU | Works, but pauses free projects after inactivity, which is fatal for something used in bursts between classes |
-| Firebase / Firestore | 50k reads, 20k writes/day | Works, and Enes already runs Firebase on proscan-web. Heavier client SDK than a 100-byte POST deserves, and it pushes toward client-side rules for abuse control |
+| Firebase / Firestore | 50k reads, 20k writes/day | Works, and the owner already runs Firebase on proscan-web. Heavier client SDK than a 100-byte POST deserves, and it pushes toward client-side rules for abuse control |
 | Vercel Functions + Neon or Upstash | Hobby tier | Fine, but it is two vendors for what one Worker does, and Neon's free tier also idles |
 | Deta | | Shut down. Do not |
 | GitHub Issues or a repo file as the store | Free | Tempting because the repo is already there, but it needs a token in the client or a proxy, and it rate-limits. No |
-| Google Apps Script + Sheets | Free | Genuinely zero-infrastructure and Enes could read the data in a spreadsheet. Slow (hundreds of ms), awkward CORS, and it will not survive real traffic. Good for a two-week experiment only |
+| Google Apps Script + Sheets | Free | Genuinely zero-infrastructure and the owner could read the data in a spreadsheet. Slow (hundreds of ms), awkward CORS, and it will not survive real traffic. Good for a two-week experiment only |
 
 **Recommendation: one Cloudflare Worker, one D1 table, one hourly cron, Turnstile on submit.** That is
 about 120 lines and it stays inside the free tier permanently at any traffic this app will plausibly

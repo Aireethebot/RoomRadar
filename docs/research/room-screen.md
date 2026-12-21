@@ -127,10 +127,10 @@ recipient who has never opened the app:
 ```
 $ curl -sS -o /dev/null -w "%{http_code}  bytes=%{size_download}\n" <url>
 
-https://enesyilmazcode.github.io/Vacant/                 200  bytes=7273
-https://enesyilmazcode.github.io/Vacant/?room=HH0145     200  bytes=7273
-https://enesyilmazcode.github.io/Vacant/room/HH0145      404  bytes=9379
-https://enesyilmazcode.github.io/Vacant/room/            404  bytes=9379
+https://aireethebot.github.io/Vacant/                 200  bytes=7273
+https://aireethebot.github.io/Vacant/?room=HH0145     200  bytes=7273
+https://aireethebot.github.io/Vacant/room/HH0145      404  bytes=9379
+https://aireethebot.github.io/Vacant/room/            404  bytes=9379
 ```
 
 **A path segment is a real 404** for anyone without the service worker installed,
@@ -920,7 +920,7 @@ https://content.osu.edu/v2/classes/search?q=&subject=<s>&term=1268&campus=col&p=
 
 # the URL shape test
 curl -sS -o /dev/null -w "%{http_code}  bytes=%{size_download}\n" \
-  https://enesyilmazcode.github.io/Vacant/?room=HH0145
+  https://aireethebot.github.io/Vacant/?room=HH0145
 ```
 
 | Measurement | Value | Why the screen cares |

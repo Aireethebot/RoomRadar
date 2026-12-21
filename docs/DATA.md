@@ -5,7 +5,7 @@ read. It should take about four minutes and it should answer every question you
 have. The last section is the off switch.
 
 **Contact.** Open an issue at
-<https://github.com/EnesYilmazcode/Vacant/issues>, or email the address on the
+<https://github.com/Aireethebot/RoomRadar/issues>, or email the address on the
 commits in this repository. If you want the harvest throttled, rescheduled or
 stopped, say so and it will be done the same day. You do not have to explain why.
 
@@ -75,7 +75,7 @@ free with a class sitting in them.
 The `User-Agent` says who is calling and how much:
 
 ```
-Vacant/0.1 (+https://github.com/EnesYilmazcode/Vacant; contact via repo issues)
+Vacant/0.1 (+https://github.com/Aireethebot/RoomRadar; contact via repo issues)
 weekly classroom-schedule index, <=2300 requests/week
 ```
 
@@ -313,7 +313,7 @@ running a business off it. Both rules point the same way and the answer is easy.
 Node 22 or newer. No dependencies to install: `package.json` has none.
 
 ```sh
-git clone https://github.com/EnesYilmazcode/Vacant.git
+git clone https://github.com/Aireethebot/RoomRadar.git
 cd Vacant
 node --test                              # 908 tests, zero network requests
 ```
@@ -385,7 +385,7 @@ ever exist. Do not prune them to save repository size.
 ## `data/raw/` is published on purpose
 
 GitHub Pages serves the repository root, so
-`https://enesyilmazcode.github.io/Vacant/data/raw/1262/1xxx-p01.json.gz` is a
+`https://aireethebot.github.io/Vacant/data/raw/1262/1xxx-p01.json.gz` is a
 live URL. That is deliberate. Measured 2026-08-27:
 
 ```
@@ -412,8 +412,8 @@ precache list, which the service worker needs regardless.
 
 **There is no way to hide it from crawlers, and that was checked rather than
 assumed.** `robots.txt` is origin-scoped: a crawler reads
-`https://enesyilmazcode.github.io/robots.txt`, never
-`https://enesyilmazcode.github.io/Vacant/robots.txt`. That origin-root URL
+`https://aireethebot.github.io/robots.txt`, never
+`https://aireethebot.github.io/Vacant/robots.txt`. That origin-root URL
 returns HTTP 404 today, because the user site it would come from does not exist,
 and this repository cannot create it. Pages sets no response headers either, so
 `X-Robots-Tag` is out, and a `<meta name="robots">` tag cannot go on a
@@ -436,7 +436,7 @@ the app down, and it is only needed if somebody has asked for that specifically.
 Three workflows make scheduled requests to Ohio State: the weekly room harvest
 (`rooms.yml`), the weekly live-API check (`live-rot.yml`), and the daily term watch
 (`stale-watch.yml`). To stop all scheduled requests, open each of those files under
-[`.github/workflows/`](https://github.com/EnesYilmazcode/Vacant/tree/main/.github/workflows)
+[`.github/workflows/`](https://github.com/Aireethebot/RoomRadar/tree/main/.github/workflows)
 in the web editor, find the `schedule:` block near the top, and put a `#` in front
 of both its lines. Leave `workflow_dispatch:` alone, so the job can still be run
 by hand once whatever is wrong is fixed.
@@ -455,7 +455,7 @@ lines near the top of its file so it can be disabled from a phone.
 
 ### Edit 2: take the app down
 
-Open [`index.html`](https://github.com/EnesYilmazcode/Vacant/blob/main/index.html)
+Open [`index.html`](https://github.com/Aireethebot/RoomRadar/blob/main/index.html)
 in the web editor, select all, and replace it with this. Commit to `main`. Pages
 redeploys in under a minute.
 
@@ -483,7 +483,7 @@ redeploys in under a minute.
      switched off. Nothing is being downloaded from any university server.</p>
   <p>Vacant was not affiliated with, authorized by, or endorsed by The Ohio State
      University.</p>
-  <p><a href="https://github.com/EnesYilmazcode/Vacant/issues">Get in touch</a></p>
+  <p><a href="https://github.com/Aireethebot/RoomRadar/issues">Get in touch</a></p>
 </main>
 </body>
 </html>

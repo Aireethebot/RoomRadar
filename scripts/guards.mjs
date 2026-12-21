@@ -1,4 +1,4 @@
-// Copied verbatim from EnesYilmazcode/Finder scripts/guards.mjs (MIT), with one
+// Copied verbatim from Aireethebot/ProfScout scripts/guards.mjs (MIT), with one
 // change: MAX_DROP is 0.05 rather than 0.1. Keep it that way. A diff against
 // Finder's copy should show this comment and that constant and nothing else.
 //

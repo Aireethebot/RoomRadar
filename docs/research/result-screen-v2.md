@@ -176,7 +176,7 @@ tiers did not disappear, they moved, and the row has to move with them.
 | `hours not published` | row line 2 | **KEEP** | 0 of 160 rows in the sample, but it is the honesty the parked 60%-of-rooms decision turns on |
 | `from 1:10p` on waiting rows | row line 2 | **KEEP** | never fired in 1088 cells, still a correctness backstop |
 | `#note` accuracy and geolocation pill | fixed, top centre | **KEEP** | already the right home, already floating over the map |
-| the caveat "class schedule only" | **does not exist yet** | **ADD, once** | issue [#18](https://github.com/EnesYilmazcode/Vacant/issues/18) requires it and the shipped screen dropped it |
+| the caveat "class schedule only" | **does not exist yet** | **ADD, once** | issue #18 requires it and the shipped screen dropped it |
 | the result count | does not exist yet | **ADD, once** | 578 exist, 40 render, and the screen currently never says so |
 
 ### 1b. The `ux-states.md` mockups
@@ -198,7 +198,7 @@ tiers did not disappear, they moved, and the row has to move with them.
 | A5 | `~` prefix on walk times | **KEEP** | the imprecision belongs in the row, not only in a banner |
 | A5 | `[ Try again ]` | **KEEP**, inside the pill | |
 | B1 | denial message | **KEEP** | |
-| B1 | six-building grid | **KEEP** | this is issue [#17](https://github.com/EnesYilmazcode/Vacant/issues/17), a sibling of the root screen, not chrome on the result screen |
+| B1 | six-building grid | **KEEP** | this is issue #17, a sibling of the root screen, not chrome on the result screen |
 | B1 | `Search all buildings` | **KEEP** | |
 | B2 | "could not get a fix" message | **MOVE** | into `#note`; `app.js` already routes all four geolocation outcomes there |
 | B2 | "showing results from where you were at 11:02a" | **KEEP** in `#note` | vagueness here is worse than useless |
@@ -214,7 +214,7 @@ tiers did not disappear, they moved, and the row has to move with them.
 
 Nine cuts and seven moves. The only genuinely new elements are the caveat line and
 the result count, and the shipped screen is missing both of those against issue
-[#18](https://github.com/EnesYilmazcode/Vacant/issues/18) already.
+#18 already.
 
 ---
 
@@ -330,7 +330,7 @@ without the history entry Android back exits the app from the result screen, whi
 is a real bug worth filing on its own.
 
 **Do not put a back arrow on the root screen.** It has no parent. If the building
-picker ([#17](https://github.com/EnesYilmazcode/Vacant/issues/17)) later opens
+picker (#17) later opens
 from the root, that screen gets its own arrow back to the root, and the root still
 has none. A back arrow on a root screen is the one version of this ask the owner
 should refuse.
@@ -392,14 +392,14 @@ appear at all. That is states E1 and E2 from `ux-states.md`, and it is strictly
 stronger than the label it replaces: a label lets a wrong-term answer render, a
 gate does not. Cutting the label does not cut the honesty as long as this gate
 ships with it, and the two belong in the same commit. Issue
-[#19](https://github.com/EnesYilmazcode/Vacant/issues/19) owns it.
+#19 owns it.
 
 **The screen-level caveat moves the same way.** "Class schedule only, doors may be
 locked" belongs on the root screen under the question, where it is read once
 before any answer exists, plus once at the end of the list, plus in every row's
 accessible name. The shipped screen has it in none of those three places, which is
 a regression against issue
-[#18](https://github.com/EnesYilmazcode/Vacant/issues/18) worth catching now.
+#18 worth catching now.
 
 ---
 
@@ -658,7 +658,7 @@ an `aria-label` and the icon carries `aria-hidden="true"`.
 The caveat repeats in every row's name on purpose. A sighted user meets it once at
 the end of the list; a VoiceOver user swiping row to row never reaches the end.
 That asymmetry is why issue
-[#18](https://github.com/EnesYilmazcode/Vacant/issues/18) already writes the rule
+#18 already writes the rule
 down, and this redesign does not change it.
 
 **`aria-current` is a real defect today, not a refinement.** `paintList()` toggles
@@ -667,7 +667,7 @@ screen reader. Now that the map answers ask 1, the selected row is the most
 important state on the screen.
 
 **One polite live region, reused.** Issue
-[#18](https://github.com/EnesYilmazcode/Vacant/issues/18) requires exactly one
+#18 requires exactly one
 `aria-live` hit in the source, on the count. Keep that literal: one visually
 hidden `<p aria-live="polite">` that holds "578 rooms, 40 shown" on load and on a
 duration change, and is replaced with "Page Hall 110B, 4 minute walk, shown on the
@@ -802,7 +802,7 @@ legible, and without it ask 1 will look broken to the person who asked for it.
 | 47% of free rooms have no bounded end, so say "no class rest of today" | Measured before the Registrar hours scrape. Every row now ends at a clock time, and 83.4% of them end because the **building locks**, not because a class arrives. The tier language has to change, not the tier |
 | The row's confidence phrase is "free till 1:55p" or "no class rest of today" | "no class rest of today" never occurs against the shipped index. The live distinction is `till 7:50p` versus `till 1:55p, class` |
 | "94 more" at the end of the list | The shipped app caps at 40 and prints nothing. From the Ohio Union the real figure is **538 more**, across 94 buildings |
-| Cold launch is the perf problem: 365 to 469 ms to parse and index | Measured against a synthetic 1,800-room index. The shipped index is 871 rooms and 234 KB and parses in **4.0 ms** on this box, with a full ranked query at 2.48 ms. Still worth the phone measurement in [#29](https://github.com/EnesYilmazcode/Vacant/issues/29), but the ask screen is not needed as a parse gate. Geolocation at 0.5 to 3 s is the only long pole left |
+| Cold launch is the perf problem: 365 to 469 ms to parse and index | Measured against a synthetic 1,800-room index. The shipped index is 871 rooms and 234 KB and parses in **4.0 ms** on this box, with a full ranked query at 2.48 ms. Still worth the phone measurement in #29, but the ask screen is not needed as a parse gate. Geolocation at 0.5 to 3 s is the only long pole left |
 | A3's header carries `VACANT` and `12:15 Thu` | Neither shipped, and neither should. The home-screen icon names the app, and the system clock sits two millimetres above the app's own |
 
 ---
@@ -818,7 +818,7 @@ legible, and without it ask 1 will look broken to the person who asked for it.
   building hours in the index the app now has something real to say at 21:00, and
   the measured header state at 21:00 is still "meets". A4 may be far smaller than
   89% of the year now, or it may need a new trigger entirely. That is issue
-  [#20](https://github.com/EnesYilmazcode/Vacant/issues/20)'s problem, but this
+  #20's problem, but this
   redesign assumes A3 covers the evening, and that assumption is untested.
 - **Cutting the term label before the E1 and E2 gate ships leaves a real hole.**
   The two belong in one commit. Landing the cut alone is strictly worse than
@@ -836,7 +836,7 @@ legible, and without it ask 1 will look broken to the person who asked for it.
    is an Apple Maps pattern, but this list has eight buildings across forty rows,
    so a user may tap four rows in a row expecting the map to move and see nothing
    change. Worth watching during the ground-truth walk,
-   [#26](https://github.com/EnesYilmazcode/Vacant/issues/26).
+   #26.
 2. **Should the room number lead instead of the building?** "110B, Page Hall"
    scans faster inside a building you are already in, and "Page Hall 110B" scans
    faster from outside. The app is used from outside, so I chose the building, but

@@ -3,7 +3,7 @@
 Written 2026-08-27 from the `lane/docs` worktree, which does not touch
 `README.md`. Fold these in.
 
-**The line numbers in [#25](https://github.com/EnesYilmazcode/Vacant/issues/25)
+**The line numbers in #25
 are already stale**, so every item below is keyed on the text to search for
 instead. Each one was checked against the shipped code or the shipped data today,
 and the command that checked it is included so you can re-run it rather than

@@ -995,10 +995,10 @@ measurement and arguably not. Two lines of text is not worth the argument.
 ## 8. CORS is open, which changes one architectural option
 
 ```
-$ curl -D - -H "Origin: https://enesyilmazcode.github.io" ".../MapServer/11/query?..."
+$ curl -D - -H "Origin: https://aireethebot.github.io" ".../MapServer/11/query?..."
 HTTP/1.1 200 OK
 Vary: Origin
-Access-Control-Allow-Origin: https://enesyilmazcode.github.io
+Access-Control-Allow-Origin: https://aireethebot.github.io
 Access-Control-Allow-Credentials: true
 Server: Microsoft-IIS/10.0
 ```

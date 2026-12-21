@@ -53,7 +53,7 @@ const reasons = (list) => list.map((r) => r.reason).join('\n');
 test('MAX_DROP is 0.05, not Finder 0.1, and the file says where it came from', () => {
   const src = readFileSync(new URL('../guards.mjs', import.meta.url), 'utf8');
   assert.match(src, /const MAX_DROP = 0\.05;/);
-  assert.match(src, /EnesYilmazcode\/Finder scripts\/guards\.mjs \(MIT\)/);
+  assert.match(src, /Aireethebot\/ProfScout scripts\/guards\.mjs \(MIT\)/);
   // Nothing Vacant-specific belongs in a verbatim copy. If a room or a term
   // creeps in here, the next port from Finder starts merging by hand.
   assert.ok(!/vacant|classroom|facilityId|busy block/i.test(src), 'guards.mjs mentions Vacant');

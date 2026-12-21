@@ -143,7 +143,7 @@ test('garbage in storage reads as a fresh state', () => {
 });
 
 test('the storage key is namespaced so it cannot collide with Finder', () => {
-  // enesyilmazcode.github.io is one origin shared with every other project on
+  // aireethebot.github.io is one origin shared with every other project on
   // it, and localStorage is per origin, not per path.
   assert.equal(HINT_KEY, 'vacant.installHint.v1');
   const keys = [...source.matchAll(/'(vacant\.[^']+)'/g)].map((m) => m[1]);

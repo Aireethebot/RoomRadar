@@ -67,7 +67,7 @@ $ python -X utf8 -c "import struct; d=open('apple-touch-icon.png','rb').read(); 
 Vacant's Pages site is **not enabled yet**:
 
 ```
-$ curl -sS -o /dev/null -w "%{http_code}\n" https://enesyilmazcode.github.io/Vacant/
+$ curl -sS -o /dev/null -w "%{http_code}\n" https://aireethebot.github.io/Vacant/
 404
 ```
 
@@ -421,7 +421,7 @@ window.addEventListener('appinstalled', () => {
 Vacant caches two very different things:
 
 - **The shell.** `index.html`, one CSS file, one JS file, icons, and
-  `buildings.json`. All of it changes only when Enes deploys. Total maybe 60 KB.
+  `buildings.json`. All of it changes only when the owner deploys. Total maybe 60 KB.
 - **The data.** `rooms-1268.json`. Changes weekly during a term. Changes
   identity entirely at term rollover.
 
@@ -429,7 +429,7 @@ Vacant caches two very different things:
 
 ```
 $ curl -sS -o /dev/null -H "Accept-Encoding: gzip" -w "%{size_download}\n" \
-    https://enesyilmazcode.github.io/Finder/data/seats-1268.json
+    https://aireethebot.github.io/Finder/data/seats-1268.json
 83023
 $ ls -la data/seats-1268.json   ->  336984 bytes
 $ python -X utf8 -c "print(round(83023/336984*100,1))"
@@ -567,11 +567,11 @@ if ('serviceWorker' in navigator) {
 gives you no way to change it.
 
 ```
-$ curl -sSI https://enesyilmazcode.github.io/Finder/js/api.js | grep -i cache-control
+$ curl -sSI https://aireethebot.github.io/Finder/js/api.js | grep -i cache-control
 Cache-Control: max-age=600
-$ curl -sSI https://enesyilmazcode.github.io/Finder/data/seats-1268.json | grep -i cache-control
+$ curl -sSI https://aireethebot.github.io/Finder/data/seats-1268.json | grep -i cache-control
 Cache-Control: max-age=600
-$ curl -sSI https://enesyilmazcode.github.io/Finder/ | grep -i -E "cache-control|expires"
+$ curl -sSI https://aireethebot.github.io/Finder/ | grep -i -E "cache-control|expires"
 expires: Wed, 26 Aug 2026 19:19:27 GMT
 Cache-Control: max-age=600
 ```
@@ -616,7 +616,7 @@ rather than mid-session. Either is fine. Skipping mid-session is the one to avoi
 Pages returns a real 404 for unknown paths, not an SPA fallback:
 
 ```
-$ curl -sS -o /dev/null -w "%{http_code}\n" https://enesyilmazcode.github.io/Finder/does-not-exist-xyz
+$ curl -sS -o /dev/null -w "%{http_code}\n" https://aireethebot.github.io/Finder/does-not-exist-xyz
 404
 ```
 
@@ -682,7 +682,7 @@ What *does* still evict an installed Vacant:
    including home-screen app storage on the same origin.
 3. **Deleting and re-adding the icon.** New jar, empty cache.
 4. **A shared-origin neighbor filling the quota.** See section 6. Every one of
-   Enes's GitHub Pages projects lives on `enesyilmazcode.github.io` and shares one
+   the owner's GitHub Pages projects lives on `aireethebot.github.io` and shares one
    origin quota.
 
 And the uninstalled case is genuinely exposed: a student who visits Vacant in a
@@ -997,7 +997,7 @@ Pages serves HTTPS with HSTS, which satisfies both the secure-context requiremen
 for service workers and the one for geolocation.
 
 ```
-$ curl -sSI https://enesyilmazcode.github.io/Finder/ | grep -i strict
+$ curl -sSI https://aireethebot.github.io/Finder/ | grep -i strict
 Strict-Transport-Security: max-age=31556952
 ```
 
@@ -1005,7 +1005,7 @@ Enable "Enforce HTTPS" in repo settings. It is on by default for `*.github.io`.
 
 ### The subpath problem, precisely
 
-Vacant will be served from `https://enesyilmazcode.github.io/Vacant/`. That
+Vacant will be served from `https://aireethebot.github.io/Vacant/`. That
 subpath breaks four things if you write paths carelessly.
 
 **Trap 1: the service worker's scope is capped by its own location.** A worker at
@@ -1020,7 +1020,7 @@ cannot send custom headers**. So:
 **Trap 2: the path is case-sensitive.** Measured:
 
 ```
-$ for p in Finder/ finder/ FINDER/; do curl -sS -o /dev/null -w "$p %{http_code}\n" https://enesyilmazcode.github.io/$p; done
+$ for p in Finder/ finder/ FINDER/; do curl -sS -o /dev/null -w "$p %{http_code}\n" https://aireethebot.github.io/$p; done
 Finder/ 200
 finder/ 404
 FINDER/ 404
@@ -1046,9 +1046,9 @@ for (const i of m.icons) assert(i.src.startsWith('/Vacant/'), i.src);
 one:
 
 ```
-$ curl -sSI https://enesyilmazcode.github.io/Finder | grep -i -E "HTTP/|location"
+$ curl -sSI https://aireethebot.github.io/Finder | grep -i -E "HTTP/|location"
 HTTP/1.1 301 Moved Permanently
-Location: https://enesyilmazcode.github.io/Finder/
+Location: https://aireethebot.github.io/Finder/
 ```
 
 Write `start_url` as `/Vacant/` **with** the slash. Without it every cold launch
@@ -1069,7 +1069,7 @@ The cost of absolute paths is that a custom domain migration requires a
 find-and-replace. Which brings us to section 7.
 
 **Trap 5, and this one is not about paths: the origin is shared.**
-`enesyilmazcode.github.io` hosts every one of Enes's Pages projects. Finder,
+`aireethebot.github.io` hosts every one of the owner's Pages projects. Finder,
 Vacant, and anything else all live on **one origin**, which means:
 
 - **One storage quota**, shared. Finder currently ships 3.4 MB of JSON. If Finder
@@ -1083,14 +1083,14 @@ Vacant, and anything else all live on **one origin**, which means:
   none, verified:
 
 ```
-$ for f in sw.js service-worker.js manifest.json; do curl -sS -o /dev/null -w "$f %{http_code}\n" https://enesyilmazcode.github.io/$f; done
+$ for f in sw.js service-worker.js manifest.json; do curl -sS -o /dev/null -w "$f %{http_code}\n" https://aireethebot.github.io/$f; done
 sw.js 404
 service-worker.js 404
 manifest.json 404
 ```
 
-The user page at `enesyilmazcode.github.io/` is currently just a meta-refresh
-redirect to `enes-y.vercel.app`. If a future version of that portfolio registers a
+The user page at `aireethebot.github.io/` is currently just a meta-refresh
+redirect to `rahulairee.web.app`. If a future version of that portfolio registers a
 service worker at `/`, it would control `/Vacant/` too. Vacant's own worker at
 `/Vacant/sw.js` wins for its subpath because the most specific registration wins,
 so this is survivable, but it is a real coupling between two unrelated projects.
@@ -1127,7 +1127,7 @@ Three reasons, in order of weight:
    signal", owning your own storage budget is not cosmetic.
 3. **A student will type it.** Something like `vacant.app` is a thing you can say
    out loud to a friend in a stairwell.
-   `enesyilmazcode.github.io/Vacant` is not, and the capital V makes it worse,
+   `aireethebot.github.io/Vacant` is not, and the capital V makes it worse,
    because the lowercase version 404s.
 
 ### What breaks if he adds one later
@@ -1138,7 +1138,7 @@ CNAME lands:
 
 | What | What happens |
 | --- | --- |
-| Installed home-screen icons | Still point at `enesyilmazcode.github.io/Vacant/`. Keep working via the redirect, but stay on the old origin forever. |
+| Installed home-screen icons | Still point at `aireethebot.github.io/Vacant/`. Keep working via the redirect, but stay on the old origin forever. |
 | Service worker registration | Old origin's worker keeps serving the old origin. New origin has no worker until first visit. |
 | Cache API contents | Not migrated. New origin starts empty. |
 | `localStorage` | Not migrated. Install-hint state, last known fix, all gone. |
@@ -1146,7 +1146,7 @@ CNAME lands:
 | The install itself | **Not migrated.** iOS gives no way to update an installed web app's URL. Users must delete the icon and re-add. |
 
 And GitHub Pages makes it worse than a normal migration: once a custom domain is
-set, Pages **301-redirects** `enesyilmazcode.github.io/Vacant/` to the custom
+set, Pages **301-redirects** `aireethebot.github.io/Vacant/` to the custom
 domain. A 301 from a service worker's own origin is exactly the situation where
 the old worker's cached shell and the new origin's fresh shell fight. Existing
 installs land in a state where the app opens, redirects, and runs from a
@@ -1169,7 +1169,7 @@ None of that is fun. The whole thing costs about $12/year to avoid.
 
 - Register the domain, add a `CNAME` file at the repo root with the bare hostname.
 - Apex domain needs four A records to GitHub's IPs, or use `www` with a CNAME to
-  `enesyilmazcode.github.io`. `www` is less trouble.
+  `aireethebot.github.io`. `www` is less trouble.
 - Wait for "Enforce HTTPS" to become checkable in repo settings. Pages provisions
   a Let's Encrypt cert automatically, usually within an hour, occasionally 24.
   **Do not announce the app before that box is checked**, because a cert error on
@@ -1179,7 +1179,7 @@ None of that is fun. The whole thing costs about $12/year to avoid.
 
 **If a custom domain is not happening**, the fallback that captures most of the
 benefit is to rename the repo to lowercase `vacant`, so the URL is
-`enesyilmazcode.github.io/vacant/`. It is typeable and it removes the
+`aireethebot.github.io/vacant/`. It is typeable and it removes the
 capital-letter trap. But **do this before the first install too**, because a repo
 rename is also a URL change and breaks installs exactly the same way. GitHub
 redirects the old path, but the origin-plus-path identity the browser uses for
@@ -1268,26 +1268,26 @@ priority order:
 
 ```bash
 # Pages headers and caching
-curl -sSI https://enesyilmazcode.github.io/Finder/
-curl -sSI https://enesyilmazcode.github.io/Finder/js/api.js
-curl -sSI https://enesyilmazcode.github.io/Finder/data/seats-1268.json
+curl -sSI https://aireethebot.github.io/Finder/
+curl -sSI https://aireethebot.github.io/Finder/js/api.js
+curl -sSI https://aireethebot.github.io/Finder/data/seats-1268.json
 
 # gzip ratio on a real data file of similar shape
 curl -sS -o /dev/null -H "Accept-Encoding: gzip" -w "%{size_download}\n" \
-  https://enesyilmazcode.github.io/Finder/data/seats-1268.json     # 83023
+  https://aireethebot.github.io/Finder/data/seats-1268.json     # 83023
 # raw was 336984 bytes -> 24.6%
 
 # case sensitivity
 for p in Finder/ finder/ FINDER/; do
-  curl -sS -o /dev/null -w "$p %{http_code}\n" https://enesyilmazcode.github.io/$p
+  curl -sS -o /dev/null -w "$p %{http_code}\n" https://aireethebot.github.io/$p
 done                                       # 200 / 404 / 404
 
 # trailing-slash redirect
-curl -sSI https://enesyilmazcode.github.io/Finder      # 301 -> /Finder/
+curl -sSI https://aireethebot.github.io/Finder      # 301 -> /Finder/
 
 # 404 behavior (no SPA fallback)
 curl -sS -o /dev/null -w "%{http_code}\n" \
-  https://enesyilmazcode.github.io/Finder/does-not-exist-xyz       # 404
+  https://aireethebot.github.io/Finder/does-not-exist-xyz       # 404
 
 # manifest MIME types on GitHub Pages
 curl -sSI https://tjukanovt.github.io/30DayMapChallenge/manifest.webmanifest
@@ -1297,11 +1297,11 @@ curl -sSI https://googlechrome.github.io/samples/web-application-manifest/manife
 
 # origin-root service worker check (shared-origin risk)
 for f in sw.js service-worker.js serviceworker.js manifest.json; do
-  curl -sS -o /dev/null -w "$f %{http_code}\n" https://enesyilmazcode.github.io/$f
+  curl -sS -o /dev/null -w "$f %{http_code}\n" https://aireethebot.github.io/$f
 done                                       # all 404
 
 # Vacant Pages not enabled yet
-curl -sS -o /dev/null -w "%{http_code}\n" https://enesyilmazcode.github.io/Vacant/   # 404
+curl -sS -o /dev/null -w "%{http_code}\n" https://aireethebot.github.io/Vacant/   # 404
 
 # Finder has no PWA layer to port
 find . -iname "*manifest*" -not -path "./.git/*"   # nothing

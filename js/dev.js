@@ -64,7 +64,7 @@ const JUMPS = [
 ];
 
 // Named scenes: one URL each, for a minute the app cannot otherwise be looked
-// at in. Enes asked for the first at 10pm on a Tuesday in September, when every
+// at in. The owner asked for the first at 10pm on a Tuesday in September, when every
 // building on campus is shut, the app is right to say so, and there is nothing
 // on any screen to look at.
 //

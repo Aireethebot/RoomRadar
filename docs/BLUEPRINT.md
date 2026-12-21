@@ -2,7 +2,7 @@
 
 This is the design note that used to be the README, moved here whole when the
 README was rewritten for people who just want to open the app
-([#56](https://github.com/EnesYilmazcode/Vacant/issues/56)). It is kept because
+(#56). It is kept because
 it is the argument the project was built from, and because the research in
 [`research/`](research/) is answering questions this document asked.
 
@@ -13,14 +13,14 @@ tree on 2026-08-27:
 - **1,067 rooms across 116 buildings.** That was read out of Roomix's published
   index for the same term, which was the best evidence available at the time.
   Vacant's own filter yields **871 rooms across 96 buildings**. See
-  [#61](https://github.com/EnesYilmazcode/Vacant/issues/61).
+  #61.
 - **"minus the 7 campus closure days, minus the exam window."** The app does not
   do this. There is no holiday or exam handling anywhere in `js/`. It is
-  [#11](https://github.com/EnesYilmazcode/Vacant/issues/11) and
-  [#19](https://github.com/EnesYilmazcode/Vacant/issues/19).
+  #11 and
+  #19.
 - **The packed binary index.** The 29 to 38 ms figure is from a research
   benchmark, not from the shipped app, which parses JSON. The decision is parked
-  in [#29](https://github.com/EnesYilmazcode/Vacant/issues/29).
+  in #29.
 
 Two other things dated badly and were corrected elsewhere before this move. The
 Roomix framing here is the corrected one; the earlier draft said Roomix was
@@ -383,7 +383,7 @@ the index stores one type per room and trusts it. Twenty seven codes exist and
 
 | Phase | What | Notes |
 | --- | --- | --- |
-| 1 | Harvester emitting the room index | Port the bucket walk from [Finder](https://github.com/EnesYilmazcode/Finder), swap the projection, union three terms so zero-class rooms are not lost, strip instructor emails, and guard on busy blocks rather than room count |
+| 1 | Harvester emitting the room index | Port the bucket walk from ProfScout, swap the projection, union three terms so zero-class rooms are not lost, strip instructor emails, and guard on busy blocks rather than room count |
 | 2 | `buildings.json` | Key join on `buildingCode` against OSU's own GIS layer. OSM as a cross-check |
 | 2 | Building hours and the academic calendar | Scrape the Registrar's classroom pool table and the term's holiday and exam dates. This is what makes Saturday correct |
 | 3 | The app | Geolocation, duration buttons, ranked list, PWA manifest, service worker |
@@ -393,7 +393,7 @@ the index stores one type per room and trusts it. Twenty seven codes exist and
 
 ## Relationship to Finder
 
-[Finder](https://github.com/EnesYilmazcode/Finder) is the sibling project: Ohio
+ProfScout is the sibling project: Ohio
 State course search that leads with the instructor. It reads the same API, and
 Vacant borrows its API client, its paging and determinism handling, and its
 documentation of the API's quirks.

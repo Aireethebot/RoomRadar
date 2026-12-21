@@ -157,7 +157,7 @@ Trimming to the 96 referenced buildings saves 21,108 gz. That is 70 times the
 downloads.
 
 Caveat worth writing into the issue: issue
-[#17](https://github.com/EnesYilmazcode/Vacant/issues/17), the manual building
+#17, the manual building
 picker, may want a wider list than 96. It should load its own file lazily when
 the picker opens, not put 21 KB in front of every launch for a screen most
 users never see.
@@ -273,7 +273,7 @@ tap to 40 rows        8-13 ms   62-103 ms
 binary to get to about 33 ms. In the browser, on the shipped 871-room index,
 `JSON.parse` of `rooms-1268.json` is 2.4 to 4.8 ms at cpu 1x and 22.7 to
 50.7 ms at cpu 4x. The parse is not the gate. Issue
-[#29](https://github.com/EnesYilmazcode/Vacant/issues/29) should be re-scoped
+#29 should be re-scoped
 before it is run, or it will measure the wrong bottleneck and conclude the
 wrong thing.
 
@@ -345,8 +345,8 @@ that the work got faster, it is that it left the thread the user is waiting on.
 `grep -rn "serviceWorker" js/ index.html scripts/` returns nothing. There is no
 `sw.js`, no `manifest.webmanifest`, and no `<link rel="manifest">`. The app is
 not installable and does not work offline at all today. Issues
-[#21](https://github.com/EnesYilmazcode/Vacant/issues/21) and
-[#22](https://github.com/EnesYilmazcode/Vacant/issues/22) are unstarted. Every
+#21 and
+#22 are unstarted. Every
 offline claim in the research is a plan.
 
 That matters for sequencing: ask 1, the highlight and the line, makes the map

@@ -30,7 +30,7 @@ Measured page counts for 1268, for the log to be checked against: `1xxx=14 2xxx=
 
 ### Done when
 
-- [ ] `scripts/lib/fetch.mjs` exports `fetchWith`, `fetchJson`, `retryAfterMs`, `mapLimit`, with a comment naming `EnesYilmazcode/Finder scripts/fetch-courses.mjs` as upstream
+- [ ] `scripts/lib/fetch.mjs` exports `fetchWith`, `fetchJson`, `retryAfterMs`, `mapLimit`, with a comment naming `Aireethebot/ProfScout scripts/fetch-courses.mjs` as upstream
 - [ ] Timeout is 60000 ms (was `AbortSignal.timeout(30000)` at `fetch-courses.mjs:102`); `CONCURRENCY = 2`, `DELAY_MS = 500`, for about 2.9 req/s
 - [ ] `RETRIES = 3`, backoff `500 * 2 ** (attempt - 1)`, `RETRY_STATUS = {408, 425, 429}`, one bonus retry on 403, `Retry-After` honoured and clamped to 30000 ms, otherwise unchanged from Finder
 - [ ] A module-level request counter throws past `MAX_REQUESTS = 3000`, and the final count prints on both the success and the failure path

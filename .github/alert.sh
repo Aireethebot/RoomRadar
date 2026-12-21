@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Tell Enes a scheduled job went wrong, through the one channel he actually
+# Tell the owner a scheduled job went wrong, through the one channel he actually
 # reads. GitHub's own failed-workflow email only arrives for the first failure
 # in a streak, and a red X on a repo page is only a signal to someone who opens
 # the repo. An issue is a notification that persists until it is closed.

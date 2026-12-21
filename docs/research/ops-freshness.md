@@ -14,7 +14,7 @@ with a bad one has destroyed data that cannot be re-fetched from anywhere.
 
 **One sentence on the fix:** the refusal guard is not tidiness, it is the only backup,
 so the workflow must treat "write nothing and go red" as the normal safe outcome and
-must be able to tell Enes it went red through a channel he actually reads.
+must be able to tell the owner it went red through a channel he actually reads.
 
 Measured, today:
 
@@ -128,7 +128,7 @@ Justifying the day and the hour:
   begins and at most 7 days old when it ends. A Monday build is already stale for
   Monday itself if it lands after 9am, which at a 62 minute worst case it can.
 - **Not Friday or Saturday**, because a build that fails on Friday sits broken through
-  the weekend and a manual re-run cannot happen until Enes looks.
+  the weekend and a manual re-run cannot happen until the owner looks.
 - **The hour is chosen so an hour of GitHub slop is free.** Anywhere between 2am and
   6am Eastern is equally fine. `25` past is arbitrary and, per the measurement above,
   makes no difference.
@@ -226,7 +226,7 @@ jobs:
         run: bash .github/alert.sh "Room index build failed"
 ```
 
-### 2.2 How Enes finds out, given he is not watching
+### 2.2 How the owner finds out, given he is not watching
 
 This is the part Finder gets wrong, so it needs its own answer. Four channels, in
 increasing order of how likely they are to work.
@@ -302,9 +302,9 @@ cry wolf. Two missed builds does.
 
 **Be honest about the limit of this.** `stale-watch.yml` is itself a scheduled
 workflow, so the 60-day inactivity disable would silence both at once. The only truly
-out-of-band monitor is something that is not GitHub Actions. Enes already runs a
+out-of-band monitor is something that is not GitHub Actions. The owner already runs a
 scheduled Claude cloud agent every two hours for the OSS issue window. Adding one line
-to it, a fetch of `https://enesyilmazcode.github.io/Vacant/data/current.json` and a
+to it, a fetch of `https://aireethebot.github.io/Vacant/data/current.json` and a
 check on `generated`, is the real watchdog and costs nothing new.
 
 **On the 60-day disable specifically.** I could not test it: the Finder repo's first
@@ -766,7 +766,7 @@ Three reasons, and the first is the one that settles it.
 ### 6.4 Branch protection
 
 **Leave `main` unprotected.** Finder's main is unprotected today
-(`GET /repos/EnesYilmazcode/Finder/branches/main/protection` returns
+(`GET /repos/Aireethebot/ProfScout/branches/main/protection` returns
 `404 Branch not protected`) and that is the right call here for a specific mechanical
 reason: a protection rule that requires pull requests or status checks **rejects the
 workflow's own push**, because `GITHUB_TOKEN` is not exempt unless it is explicitly on
@@ -792,7 +792,7 @@ Configure Pages as **source: branch `main`, folder `/` (root)**, which is what
 
 ```json
 {"status":"built","build_type":"legacy","source":{"branch":"main","path":"/"},
- "html_url":"https://enesyilmazcode.github.io/Finder/","https_enforced":true}
+ "html_url":"https://aireethebot.github.io/Finder/","https_enforced":true}
 ```
 
 The reason this matters is a measured asymmetry that will silently break an
@@ -859,7 +859,7 @@ deployment. Do not add them to a branch-source setup, where they do nothing.
 ### 7.3 The Pages caching behaviour, verified
 
 ```
-$ curl -sSI https://enesyilmazcode.github.io/Finder/data/seats-1268.json
+$ curl -sSI https://aireethebot.github.io/Finder/data/seats-1268.json
 Last-Modified: Wed, 26 Aug 2026 13:33:58 GMT
 ETag: "6a8eeb46-52587"
 Cache-Control: max-age=600
@@ -913,8 +913,8 @@ a phone.
   Daily   13:15 UTC   stale-watch.yml  fails if current.json is over 10 days old
   On push             test.yml         node --test
 
-  Out of band: Enes's existing 2-hourly cloud agent fetches
-  enesyilmazcode.github.io/Vacant/data/current.json and checks `generated`.
+  Out of band: the owner's existing 2-hourly cloud agent fetches
+  aireethebot.github.io/Vacant/data/current.json and checks `generated`.
   This is the only monitor that survives GitHub disabling the schedules.
 ```
 
@@ -924,7 +924,7 @@ a phone.
 
 All against live services on 2026-08-26. 54 requests to `content.osu.edu`, 1 to
 `registrar.osu.edu`, sequential, 250 to 350 ms apart, 90 s timeouts, 3 retries with
-exponential backoff, `User-Agent: Vacant-research/1.0 (+https://github.com/EnesYilmazcode/Vacant)`.
+exponential backoff, `User-Agent: Vacant-research/1.0 (+https://github.com/Aireethebot/RoomRadar)`.
 
 ```bash
 # 1  the term list
@@ -962,11 +962,11 @@ curl -sS 'https://registrar.osu.edu/academic-calendar/academic-calendar-5-year-v
 GitHub side, no cost to anyone:
 
 ```bash
-gh run list --repo EnesYilmazcode/Finder --limit 60 --json name,createdAt,event,conclusion
-gh run list --repo EnesYilmazcode/Finder --workflow test.yml --limit 10 --json createdAt,event,headSha
-gh api repos/EnesYilmazcode/Finder/pages
-gh api repos/EnesYilmazcode/Finder/branches/main/protection   # 404 Branch not protected
-gh api repos/EnesYilmazcode/Vacant --jq '{default_branch,has_pages,created_at}'
+gh run list --repo Aireethebot/ProfScout --limit 60 --json name,createdAt,event,conclusion
+gh run list --repo Aireethebot/ProfScout --workflow test.yml --limit 10 --json createdAt,event,headSha
+gh api repos/Aireethebot/ProfScout/pages
+gh api repos/Aireethebot/ProfScout/branches/main/protection   # 404 Branch not protected
+gh api repos/Aireethebot/RoomRadar --jq '{default_branch,has_pages,created_at}'
 ```
 
 The git bloat simulation is `scratchpad/bloat/sim.py` and `sim2.py`: synthesise a

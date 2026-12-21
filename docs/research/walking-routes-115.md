@@ -1,6 +1,6 @@
 # Walking-route accuracy and provider decision
 
-Research for [#115](https://github.com/EnesYilmazcode/Vacant/issues/115),
+Research for #115,
 checked 2026-09-12. Prices and service terms can change. This is engineering
 research, not legal advice.
 
@@ -428,7 +428,7 @@ envelope, reduced to a routing graph and nothing else:
 
 44,223 bytes on disk, **21,594 gzipped**. The shape of the pavement between two
 junctions is not in the file. Only its length is, because the app quotes a walk
-and never draws one -- [#44](https://github.com/EnesYilmazcode/Vacant/issues/44)
+and never draws one -- #44
 settled that the line on the map is a direction rather than a route -- and
 throwing the geometry away is most of why this fits in 21 KB.
 
@@ -563,13 +563,13 @@ fitted without moving the other.
 - **Privacy.** Strictly better than before. The walk is computed on the device
   from a committed file, and no position is sent anywhere. The external
   **Directions** handoff from
-  [#86](https://github.com/EnesYilmazcode/Vacant/issues/86) is untouched and is
+  #86 is untouched and is
   still the only thing that hands a coordinate to anybody.
 
 ### What is still wrong with it
 
 - **It is still not ground truth.** It is one published network measured against
-  another published network. [#26](https://github.com/EnesYilmazcode/Vacant/issues/26)
+  another published network. #26
   is still the walk nobody has taken, and `WALK_MPM` is still unfitted. What
   changed is that there is now one error to explain rather than two.
 - **It routes as the crow walks on pavement.** No stairs penalty, no slope, no

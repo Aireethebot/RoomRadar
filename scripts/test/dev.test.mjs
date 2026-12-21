@@ -145,7 +145,7 @@ test('a scene names its place by building code, and the code is a real one', () 
     // a scene pointing at a building with none would silently fall back.
     assert.ok(rooms > 0, `building ${code} has no rooms, so the panel never offers it`);
   }
-  // The one Enes asked for.
+  // The one the owner asked for.
   assert.equal(buildings['279'].name, 'Dreese Laboratories');
 });
 

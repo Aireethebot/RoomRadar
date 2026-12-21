@@ -71,7 +71,7 @@ for (const i of m.icons) assert.ok(i.src.startsWith('/Vacant/'), i.src);
 - [ ] `tests/manifest.test.js` passes under `node --test` with zero dependencies, and fails when `start_url` is changed to `/vacant/`
 - [ ] The same test asserts every relative asset path in `index.html` starts with `/Vacant/`
 - [ ] No `apple-touch-startup-image` tags anywhere, with a comment in `index.html` recording why
-- [ ] `curl -sSI https://enesyilmazcode.github.io/Vacant/manifest.webmanifest` returns 200 with `Content-Type: application/manifest+json`
+- [ ] `curl -sSI https://aireethebot.github.io/Vacant/manifest.webmanifest` returns 200 with `Content-Type: application/manifest+json`
 
 ### Notes
 

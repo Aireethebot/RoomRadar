@@ -24,7 +24,7 @@ performance.mark('answered');
 // report fetched-boot, parsed-fetched, answered-parsed, answered-boot
 ```
 
-Five runs in each of three states, on Enes's own iPhone, Low Power Mode off:
+Five runs in each of three states, on the owner's own iPhone, Low Power Mode off:
 
 | state | how to get it | what it isolates |
 |---|---|---|

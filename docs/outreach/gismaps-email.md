@@ -47,7 +47,7 @@ interested in OSU data," but `FacilitiesStreets_RO` is not one of the items
 published to ArcGIS Online, so I am not certain that statement was written about
 this layer. Does it cover it?
 
-The project is at <https://github.com/EnesYilmazcode/Vacant>. It is a student
+The project is at <https://github.com/Aireethebot/RoomRadar>. It is a student
 project, it is not affiliated with or endorsed by the university, there is no
 money in it and there never will be. If you would rather I did not use the layer,
 say so and I will pull it.
@@ -55,7 +55,7 @@ say so and I will pull it.
 Thanks for publishing this. It is the reason the map looks like Ohio State
 instead of like everyone else's map.
 
-Enes Yilmaz
+Rahul Airee
 
 ---
 

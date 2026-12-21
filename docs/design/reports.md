@@ -280,7 +280,7 @@ including the highest one.
 
 ## Finder's analytics row is named here so nobody reuses it
 
-`EnesYilmazcode/Finder`'s `analytics/schema.sql` stores:
+`Aireethebot/ProfScout`'s `analytics/schema.sql` stores:
 
 ```
 (ts, day, path, country, ref, visitor)

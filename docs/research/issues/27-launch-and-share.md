@@ -16,8 +16,8 @@ Add the preview tags to `index.html`. `og:image` has to be an absolute URL, and 
 ```html
 <meta property="og:title"       content="Vacant">
 <meta property="og:description" content="The nearest empty classroom at Ohio State, with the walk there already subtracted.">
-<meta property="og:image"       content="https://enesyilmazcode.github.io/Vacant/og.png">
-<meta property="og:url"         content="https://enesyilmazcode.github.io/Vacant/">
+<meta property="og:image"       content="https://aireethebot.github.io/Vacant/og.png">
+<meta property="og:url"         content="https://aireethebot.github.io/Vacant/">
 <meta name="twitter:card"       content="summary_large_image">
 ```
 
@@ -49,7 +49,7 @@ Last, the counter: either port Finder's `analytics/src/index.js` beacon for page
 ### Done when
 
 - [ ] `og.png` exists at 1200x630 and the link preview renders with an image, a title and a description when pasted into iMessage and into a Reddit comment box
-- [ ] Every URL in the meta tags is absolute and starts with `https://enesyilmazcode.github.io/Vacant/` with a capital V
+- [ ] Every URL in the meta tags is absolute and starts with `https://aireethebot.github.io/Vacant/` with a capital V
 - [ ] `docs/LAUNCH.md` holds a post under 250 words for r/OSU and one under 40 words for a GroupMe
 - [ ] The limitations appear before the comparison in both, and the word "unofficial" appears in the r/OSU post
 - [ ] Every competitive claim in the post traces to a line in `docs/research/prior-art.md` with a number attached. No claim that Roomix lacks GPS or ignores time

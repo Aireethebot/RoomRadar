@@ -131,7 +131,7 @@ That repo is still up. No takedown.
 
 | Policy | Applies to | Applies to Vacant? |
 | --- | --- | --- |
-| [University Websites](https://go.osu.edu/websites-policy), issued 06/29/2008, revised 06/01/2025 | "Staff, faculty, and student employees" and only sites on the `osu.edu`, `ohio-state.edu`, `osumc.edu` domains | **No.** Vacant is on `github.io` and Enes is a student, not a student employee acting for a unit. |
+| [University Websites](https://go.osu.edu/websites-policy), issued 06/29/2008, revised 06/01/2025 | "Staff, faculty, and student employees" and only sites on the `osu.edu`, `ohio-state.edu`, `osumc.edu` domains | **No.** Vacant is on `github.io` and the owner is a student, not a student employee acting for a unit. |
 | [Institutional Data](https://go.osu.edu/idp), issued 05/02/2007, revised 07/01/2021, edited 07/28/2026 | "Faculty, staff, **students**, ..." | **Yes, and it helps.** Four levels; the top one is "Public (S1): Institutional data intended for public use that has no access or management restrictions." An unauthenticated, CORS-open endpoint that OSU's own public site reads is S1 by any reading. |
 | [Responsible Use of University Computing and Network Resources](https://go.osu.edu/responsible-use), issued 05/10/2000, revised 02/01/2013, edited 01/30/2025 | "Faculty, staff, **students**, agents, ..." | **Yes. This is the one that matters.** |
 | [Trademark and Licensing](https://trademarklicensing.osu.edu/page/student-request) | Registered student organizations | **Not directly.** See section 5. |
@@ -187,7 +187,7 @@ inside both sets of rules. Keep it that way.
 
 ### Finder is real precedent, with a caveat
 
-[Finder](https://github.com/EnesYilmazcode/Finder) has been in production against
+ProfScout has been in production against
 this same API, same owner, and nothing has happened. Its own `docs/osu-api.md`
 closes with a "Courtesy" section:
 
@@ -222,7 +222,7 @@ const RETRY_STATUS = new Set([408, 425, 429]);
 // Retry-After can name an hour, longer than the run will spend on one request.
 const MAX_RETRY_AFTER_MS = 30000;
 const USER_AGENT =
-  'Finder-courses/1.0 (+https://github.com/EnesYilmazcode/Finder) weekly course index';
+  'Finder-courses/1.0 (+https://github.com/Aireethebot/ProfScout) weekly course index';
 ```
 
 It honors `Retry-After` correctly, handling both the seconds form and the HTTP
@@ -286,7 +286,7 @@ GitHub account. Recommended string:
 
 ```js
 const USER_AGENT =
-  'Vacant-rooms/1.0 (+https://github.com/EnesYilmazcode/Vacant; vacant.osu@gmail.com) ' +
+  'Vacant-rooms/1.0 (+https://github.com/Aireethebot/RoomRadar; vacant.osu@gmail.com) ' +
   'weekly OSU classroom occupancy index, ~1000 req/week, contact to throttle';
 ```
 

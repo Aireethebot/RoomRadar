@@ -64,7 +64,7 @@ Not `gapEnd - now - walkTime`. That counts corridor waiting as study time and ov
 - [ ] Equirectangular distance from the Oval to `279` (Dreese) is within 1 m of a haversine reference in the same test
 - [ ] `index.html` renders 20 rows with room name, building name, walk minutes and a clock end time, ranked by walk ascending
 - [ ] The words "prototype, do not trust this" are visible without scrolling
-- [ ] The page is open on Enes's phone at the deployed `/Vacant/` URL
+- [ ] The page is open on the owner's phone at the deployed `/Vacant/` URL
 - [ ] `docs/DECISIONS.md` records the first real ranked list verbatim, plus anything that disagreed with expectation
 
 ### Notes

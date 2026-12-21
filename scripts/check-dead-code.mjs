@@ -17,7 +17,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SKIP = new Set(['node_modules', '.git', 'data', 'docs', 'scratch']);
 
 // Files copied verbatim from another repo, where an unused export is the point.
-// scripts/guards.mjs is EnesYilmazcode/Finder's file byte for byte except one
+// scripts/guards.mjs is Aireethebot/ProfScout's file byte for byte except one
 // constant, so that the next port is a diff rather than a merge by hand.
 // termListRefusal and subjectResidueRefusal are Finder's and Vacant does not
 // call them; deleting them here would cost more than the two lines save.

@@ -54,7 +54,7 @@ The PII scan runs `/[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+/` over the serialized string
 
 ### Done when
 
-- [ ] `scripts/guards.mjs` matches Finder's file byte for byte except `MAX_DROP = 0.1` -> `0.05` and one added provenance comment naming `EnesYilmazcode/Finder` (MIT). The four exported functions are unchanged and the file contains no Vacant-specific string.
+- [ ] `scripts/guards.mjs` matches Finder's file byte for byte except `MAX_DROP = 0.1` -> `0.05` and one added provenance comment naming `Aireethebot/ProfScout` (MIT). The four exported functions are unchanged and the file contains no Vacant-specific string.
 - [ ] Each harvested term is checked on busy blocks, busy minutes, rooms and buildings, against both `floorsFor(term)` and the counts read out of the committed `data/rooms-<term>.json`.
 - [ ] `FLOORS` is a lookup on the last digit of the term code, with a comment per row recording the sample it came from and the word `PROVISIONAL`. Summer 1264's real 198 / 52 / 804 clears its own floor.
 - [ ] `lostRooms` (a room with blocks in the committed file and none now) refuses with the room ids listed and does not clear under `FORCE_WRITE=1`.

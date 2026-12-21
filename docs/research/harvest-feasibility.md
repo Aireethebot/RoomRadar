@@ -518,7 +518,7 @@ The only request shape any of them uses:
 GET https://content.osu.edu/v2/classes/search
     ?q=&campus=col&term=1268&sort=catalogNumber&p=<n>
     [&subject=<lowercase>]  or  [&catalog-number=<1xxx..8xxx>]
-Headers: user-agent: Vacant-research/0.1 (+https://github.com/EnesYilmazcode/Vacant) ...
+Headers: user-agent: Vacant-research/0.1 (+https://github.com/Aireethebot/RoomRadar) ...
          accept: application/json
 Timeout: 90 s, 3 retries, backoff 1s/2s/4s, 250 ms pause between requests
 ```

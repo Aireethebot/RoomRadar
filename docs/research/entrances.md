@@ -1,7 +1,7 @@
 # Walking to a door instead of to the middle of a building
 
 Research and implementation note for the endpoint half of
-[#115](https://github.com/EnesYilmazcode/Vacant/issues/115), measured
+#115, measured
 2026-09-15 on the shipped Autumn 2026 index.
 
 Reproduce every figure below from the repository root:

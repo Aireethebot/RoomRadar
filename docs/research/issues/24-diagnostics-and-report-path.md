@@ -34,7 +34,7 @@ The room block comes from the last tapped result. Persist it to `localStorage` u
 Two actions. **Copy** writes the block via `navigator.clipboard.writeText`. **This was wrong** opens
 
 ```
-https://github.com/EnesYilmazcode/Vacant/issues/new
+https://github.com/Aireethebot/RoomRadar/issues/new
   ?template=wrong-answer.yml&labels=wrong-answer&diagnostics=<encodeURIComponent(block)>
 ```
 

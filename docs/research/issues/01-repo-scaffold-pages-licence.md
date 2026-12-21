@@ -34,12 +34,12 @@ Note: docs/research/ops-freshness.md section 7.1
 - [ ] At least one real assertion in `tests/`; no networked test runs without `VACANT_LIVE=1`
 - [ ] `LICENSE` is MIT, `Copyright (c) 2026 Enes Yilmaz`, and `README.md:328` no longer reads `TBD.`
 - [ ] `gh label list` shows all seven; `ops` exists before any workflow using `gh issue create --label ops` merges
-- [ ] `gh api repos/EnesYilmazcode/Vacant/milestones --jq '.[].title'` returns all six
-- [ ] `gh api repos/EnesYilmazcode/Vacant/pages --jq .build_type` returns `legacy`
-- [ ] `curl -o /dev/null -w '%{http_code}' https://enesyilmazcode.github.io/Vacant/` returns 200, and `.nojekyll` is at the root
+- [ ] `gh api repos/Aireethebot/RoomRadar/milestones --jq '.[].title'` returns all six
+- [ ] `gh api repos/Aireethebot/RoomRadar/pages --jq .build_type` returns `legacy`
+- [ ] `curl -o /dev/null -w '%{http_code}' https://aireethebot.github.io/Vacant/` returns 200, and `.nojekyll` is at the root
 - [ ] `docs/DECISIONS.md` answers the custom-domain question: a registered domain, or an explicit no with the reason
 - [ ] `grep -rn '/vacant/' .` returns nothing; every path uses a capital V
-- [ ] `docs/DECISIONS.md` records the Pages `Cache-Control: max-age=600` (with ETag and Last-Modified), the shared `enesyilmazcode.github.io` origin, and the `vacant.` localStorage key prefix
+- [ ] `docs/DECISIONS.md` records the Pages `Cache-Control: max-age=600` (with ETag and Last-Modified), the shared `aireethebot.github.io` origin, and the `vacant.` localStorage key prefix
 
 ### Notes
 

@@ -1,6 +1,6 @@
 # Ground truth walk
 
-Issue [#26](https://github.com/EnesYilmazcode/Vacant/issues/26). Every other gate in
+Issue #26. Every other gate in
 this project compares the pipeline to itself: the guards diff this week's harvest
 against last week's, the tests check the engine against fixtures the engine shaped.
 An index that is wrong in the same direction every week passes all of it green.
@@ -110,8 +110,8 @@ outside 1A/1B/1C   1 of the rows shown, down from 35 of 40
 departmental       3 of the rows shown
 ```
 
-[#96](https://github.com/EnesYilmazcode/Vacant/pull/96) made `tierOf()` read the `ga`
-flag on 2026-09-02, and [#105](https://github.com/EnesYilmazcode/Vacant/pull/105)
+[#96](https://github.com/Aireethebot/RoomRadar/pull/96) made `tierOf()` read the `ga`
+flag on 2026-09-02, and [#105](https://github.com/Aireethebot/RoomRadar/pull/105)
 removed the computer labs. The comment's open question, whether to exclude
 departmental rooms or just demote them, is answered in shipped code: **demote, and
 label**. Every such row renders "departmental" beside its seats. The walk should
@@ -120,9 +120,9 @@ rather than about ranking.
 
 ---
 
-## Part two: the walk. Not done. Needs Enes and twenty rooms.
+## Part two: the walk. Not done. Needs the owner and twenty rooms.
 
-Instrument: **https://enesyilmazcode.github.io/Vacant/spikes/walk.html**, live now.
+Instrument: **https://aireethebot.github.io/Vacant/spikes/walk.html**, live now.
 It picks the twenty with quotas and never more than two per building, restricts to
 rooms free on arrival because a room you have to wait for cannot be checked by
 opening its door, starts a stopwatch on the row tap, records the outer and the inner

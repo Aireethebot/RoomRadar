@@ -5,14 +5,14 @@ one page. Open it, do the errand, press Report, paste the markdown onto the issu
 
 Live once merged:
 
-- `https://enesyilmazcode.github.io/Vacant/spikes/geo.html`
-- `https://enesyilmazcode.github.io/Vacant/spikes/launch.html`
-- `https://enesyilmazcode.github.io/Vacant/spikes/walk.html`
+- `https://aireethebot.github.io/Vacant/spikes/geo.html`
+- `https://aireethebot.github.io/Vacant/spikes/launch.html`
+- `https://aireethebot.github.io/Vacant/spikes/walk.html`
 
 These are instruments, not product. They are plain on purpose. They are light
 rather than dark because they get read outdoors.
 
-## geo.html, for [#5](https://github.com/EnesYilmazcode/Vacant/issues/5)
+## geo.html, for #5
 
 Does geolocation work in an installed PWA on current iOS.
 
@@ -42,7 +42,7 @@ that an alert appeared, and it will not stop listening when the watchdog fires,
 because a fix that lands forty seconds late is the signature of the iOS bug and
 the most useful thing the page can catch.
 
-## launch.html, for [#29](https://github.com/EnesYilmazcode/Vacant/issues/29)
+## launch.html, for #29
 
 Cold launch, and the packed-binary decision behind it.
 
@@ -92,12 +92,12 @@ costs that panel and nothing else on the page.
 **There is no frame counter, and there will not be one.** The revision comment
 asks for one. The loop it wanted counted was replaced by the wake-driven
 `createFrameLoop` in `js/map.js` in
-[#94](https://github.com/EnesYilmazcode/Vacant/issues/94), and a settled list
+#94, and a settled list
 asks for **0** frames in three seconds at 1x, 4x and 6x CPU throttling, five
 runs at each, measured with `node scripts/launch-desktop.mjs`. An instrument
 that can only ever print zero teaches its reader that the panel is decoration.
 
-## walk.html, for [#26](https://github.com/EnesYilmazcode/Vacant/issues/26)
+## walk.html, for #26
 
 Twenty rooms the app calls free, and what was actually true.
 

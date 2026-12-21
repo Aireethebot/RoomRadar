@@ -1,6 +1,6 @@
 // The one HTTP client every script in this repo uses.
 //
-// Ported from EnesYilmazcode/Finder scripts/fetch-courses.mjs:84-149, retuned.
+// Ported from Aireethebot/ProfScout scripts/fetch-courses.mjs:84-149, retuned.
 // Finder runs CONCURRENCY 5 at DELAY_MS 120 against a box that answers in 128 ms
 // p50, which sustains about 15.6 req/s. That is the request shape that looks
 // like an attack in a log. Vacant needs 136 requests a week, so it can afford

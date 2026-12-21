@@ -14,7 +14,7 @@ out loud.
 ## 2026-08-26  Repo spine: layout, HTTP client, test runner
 
 **Decided.** One shared HTTP client at `scripts/lib/fetch.mjs`, ported from
-`EnesYilmazcode/Finder scripts/fetch-courses.mjs:84-149` and retuned. Every
+`Aireethebot/ProfScout scripts/fetch-courses.mjs:84-149` and retuned. Every
 script that touches the network imports it. Nothing else calls `fetch` directly.
 
 Finder runs `CONCURRENCY 5` at `DELAY_MS 120` against a box that answers in
@@ -80,7 +80,7 @@ term 1264    81 requests    80 pages   15178 / 15178 sections   1.5 MB
 ### Three corrections to the issue as filed
 
 **The instructor PII is on `meeting.instructors`, not `section.instructors`.**
-[#2](https://github.com/EnesYilmazcode/Vacant/issues/2) called the strip "one
+#2 called the strip "one
 line" against `section.instructors`. That path is empty on every page measured,
 so that line removes nothing. The records hang off each meeting, and one page of
 one bucket carried 164 distinct real `@osu.edu` addresses. Following the issue
@@ -176,7 +176,7 @@ Building, Selby Hall, Gourley Hall and Stone Laboratory all carry sections whose
 `campus=col` harvest pulls them in. The coordinate join is the only thing that
 catches this, which makes the cap load-bearing rather than cosmetic, and it is
 direct evidence for the funnel in
-[#7](https://github.com/EnesYilmazcode/Vacant/issues/7).
+#7.
 
 **`Latitude` and `Longitude` arrive as strings.** `"39.995985"`, not
 `39.995985`. Undocumented in the research. A naive arithmetic read yields `NaN`,
@@ -195,7 +195,7 @@ position.
 geographic. `InstType = "Academic"` includes Refuse Vehicle Storage. Nothing in
 the GIS layer identifies a classroom, and the only filter that works is the
 harvest itself, which lands in
-[#9](https://github.com/EnesYilmazcode/Vacant/issues/9).
+#9.
 
 ---
 
@@ -203,7 +203,7 @@ harvest itself, which lands in
 
 A `/code-review` pass over the spine found twelve issues. Four were already
 fixed while building
-[#3](https://github.com/EnesYilmazcode/Vacant/issues/3) (a red test fixture, the
+#3 (a red test fixture, the
 10 km justification, a stale building count, the unresolved satellite codes).
 Eight were real and live. All eight are fixed, each behind a regression test.
 
@@ -566,9 +566,9 @@ would empty whole rooms while the funnel still printed a healthy usable count.
 
 ---
 
-## 2026-08-26  The origin is enesyilmazcode.github.io/Vacant/, and that is final
+## 2026-08-26  The origin is aireethebot.github.io/Vacant/, and that is final
 
-**Decided by Enes, 2026-08-26: stay on GitHub Pages. No custom domain.**
+**Decided by the owner, 2026-08-26: stay on GitHub Pages. No custom domain.**
 
 Written down as a commitment rather than left as a default, because reversing it
 is unrecoverable. iOS has no mechanism to update an installed web app's URL, so
@@ -579,7 +579,7 @@ their geolocation grant, with no way to tell them.
 Free, live today, and it costs nothing to keep. Three consequences follow and
 every one of them is now a rule rather than a preference.
 
-**The capital V is load bearing.** `enesyilmazcode.github.io/Vacant/` is case
+**The capital V is load bearing.** `aireethebot.github.io/Vacant/` is case
 sensitive and `/vacant/` returns a hard 404. That is survivable in a link, and
 fatal in a `start_url`: it 404s only AFTER install, on a device where the user
 cannot see the address bar to work out why. So:
@@ -589,7 +589,7 @@ cannot see the address bar to work out why. So:
 - a test greps the built site for `/vacant/` and fails on any match
 
 **Storage is shared with Finder.** Both sites live on
-`enesyilmazcode.github.io`, so they share an origin, which means they share
+`aireethebot.github.io`, so they share an origin, which means they share
 `localStorage`, IndexedDB, cache storage and service worker scope. Nothing here
 is a security problem, since both are the same person's public static sites, but
 a key collision would be a real bug. So:
@@ -603,16 +603,16 @@ a key collision would be a real bug. So:
 **Nobody will type it from memory.** That is accepted. Vacant is built to be
 installed, not visited, so the URL is something shared once and then replaced by
 an icon. It does mean the launch plan in
-[#27](https://github.com/EnesYilmazcode/Vacant/issues/27) has to lean on a link
+#27 has to lean on a link
 rather than on a memorable name.
 
 **If this is ever revisited**, the only safe moment is before the first install.
 After that, the honest options are to keep both origins alive forever or to
 accept losing every installed user, and there is no third one.
 
-Unblocks [#21](https://github.com/EnesYilmazcode/Vacant/issues/21),
-[#22](https://github.com/EnesYilmazcode/Vacant/issues/22) and
-[#23](https://github.com/EnesYilmazcode/Vacant/issues/23).
+Unblocks #21,
+#22 and
+#23.
 
 ---
 
@@ -625,7 +625,7 @@ API key, no account.
 A tile map puts network requests on the critical path. That breaks the one
 promise Vacant makes that nobody else does, which is that it answers with no
 signal, in a stairwell. It also needs an account, which the deployment decision
-in [#39](https://github.com/EnesYilmazcode/Vacant/issues/39) rules out. Ohio
+in #39 rules out. Ohio
 State publishes the campus as polygons, so the map is drawn from data we already
 ship, and it looks like this project rather than like everyone else's map.
 
@@ -736,7 +736,7 @@ measured-or-guess comments in the config block and are not open in the same way:
 `PACKUP` is a policy backed by the 69.3% passing-period measurement, and the
 other two are labelled guesses that shift every row equally rather than
 reordering them.
-## 2026-08-27  The nine unplaceable bookings: refuse, do not recover ([#33](https://github.com/EnesYilmazcode/Vacant/issues/33))
+## 2026-08-27  The nine unplaceable bookings: refuse, do not recover (#33)
 
 **Decided.** The weekday is not recoverable and we will not guess it. A booking
 that names a real room and a real clock window with no weekday now has that
@@ -807,7 +807,7 @@ into 28, four slots on seven days, and touches no other room.
 
 ---
 
-## 2026-08-27  The room safety filter, and what `ga: false` means ([#9](https://github.com/EnesYilmazcode/Vacant/issues/9))
+## 2026-08-27  The room safety filter, and what `ga: false` means (#9)
 
 **Decided.** Two sources, one filter and one flag. The room's own `facilityType`
 decides whether the room ships at all, from an allow list in
@@ -921,7 +921,7 @@ ordinary Campbell Hall classrooms that would silently vanish.
 
 ---
 
-## 2026-08-27  The vendored ICS is wrong outside Autumn, so the Registrar ships ([#11](https://github.com/EnesYilmazcode/Vacant/issues/11))
+## 2026-08-27  The vendored ICS is wrong outside Autumn, so the Registrar ships (#11)
 
 **Decided against the plan in the issue.** #11 says vendor
 `mcmanning.github.io/ohio-state-ics/academic.ics`, match `SUMMARY` on `offices
@@ -1089,11 +1089,11 @@ today", which is the app asking to be believed.
 
 ---
 
-## 2026-08-27  Refuse on busy blocks and minutes, and delete the room-count floor ([#10](https://github.com/EnesYilmazcode/Vacant/issues/10))
+## 2026-08-27  Refuse on busy blocks and minutes, and delete the room-count floor (#10)
 
 **Decided.** `scripts/guards.mjs` is Finder's file verbatim with two changes:
 `MAX_DROP` is 0.05 rather than 0.1, and a four-line provenance comment naming
-`EnesYilmazcode/Finder` (MIT) sits on top. Nothing else. Vacant's own thresholds
+`Aireethebot/ProfScout` (MIT) sits on top. Nothing else. Vacant's own thresholds
 live in `scripts/lib/index-guards.mjs` and are keyed on **busy blocks and busy
 minutes**.
 
@@ -1194,7 +1194,7 @@ wording it needs, so it does not have to be reinvented:
 
 ---
 
-## 2026-08-27  Multi-term room union: DROP ([#30](https://github.com/EnesYilmazcode/Vacant/issues/30))
+## 2026-08-27  Multi-term room union: DROP (#30)
 
 **DROP.** One word, as the issue asked for.
 
@@ -1279,7 +1279,7 @@ alpha onto black. The test regenerates all six files in memory and fails if the
 committed bytes drift.
 
 **The `favicon.ico` 404 was not a missing file.** A page with no icon link asks
-the *origin* root, and `enesyilmazcode.github.io/favicon.ico` belongs to the
+the *origin* root, and `aireethebot.github.io/favicon.ico` belongs to the
 portfolio repo, not this one. The fix is the `<link rel="icon">`; the file is
 only what it points at. Measured after: a cold headless load of `/Vacant/` logs
 zero non-200 responses, where before it logged one.
@@ -1302,7 +1302,7 @@ data    rooms-1268.json 26.7  buildings-1268.json 2.5
 `DATA_CACHE` is `vacant-data-v1` and is not. That is why `campus.json` and
 `buildings-hours.json` live in the data cache and not the shell, against the
 issue's draft list: `campus.json` alone is 38.1 KB gzipped and does not change when
-Enes deploys. The draft list also named `app.css`, which does not exist because
+The owner deploys. The draft list also named `app.css`, which does not exist because
 the styles are inline, and `data/buildings.json`, which nothing fetches any more.
 
 **Found by running it, not by reading it.** Three defects that no amount of
@@ -1347,7 +1347,7 @@ in a browser until something was deliberately broken:
    785, both dismiss buttons answering taps.
 4. `activate` deleted every CacheStorage cache on the origin that was not one of
    Vacant's two. CacheStorage is per origin, not per path, and
-   `enesyilmazcode.github.io` also hosts Finder and the portfolio. Measured: one
+   `aireethebot.github.io` also hosts Finder and the portfolio. Measured: one
    Vacant deploy took `finder-shell-v3` and `portfolio-v1` with it. The
    localStorage keys had been namespaced for this; the cache names had not.
 
@@ -1494,7 +1494,7 @@ plus a set of filename rules, to hide files that are public anyway.
 **And it cannot be hidden from crawlers either, which was also checked.** A
 `robots.txt` was written and then deleted, because it would have done nothing:
 robots.txt is origin-scoped, a crawler reads
-`https://enesyilmazcode.github.io/robots.txt`, and that URL is a **404** that this
+`https://aireethebot.github.io/robots.txt`, and that URL is a **404** that this
 repository cannot create. Pages sets no response headers, so `X-Robots-Tag` is
 out, and a meta tag cannot go on a `.json.gz`. At 4.1 MB against a 100 GB monthly
 soft limit, a crawler walking the whole archive would need about 24,000 passes to
@@ -1672,7 +1672,7 @@ the reports entry above for the join that makes it a movement trail.
 
 ## 2026-08-29  A room needs a week of evidence, not one booking
 
-**The complaint, in Enes's words.** "There are some classrooms that are marked
+**The complaint, in the owner's words.** "There are some classrooms that are marked
 as classrooms even though it's not actually a class and it's just a room, and
 like that can result in our data being off." And: "some classes they're like
 locked behind a door."
@@ -2428,12 +2428,12 @@ time the sheet moved. scripts/test/map.test.mjs builds its two fixtures out of
 
 **Decided.** The room screen keeps its one control that leaves the app, and that
 control now opens walking directions instead of dropping a pin.
-[#52](https://github.com/EnesYilmazcode/Vacant/issues/52) said the opposite, in
+#52 said the opposite, in
 writing, with a done-when of `grep -c 'Open in Maps' js/` returns 0. This entry
 reverses that line for this one button. The rest of #52 stands: no calendar
 button, no share, no favourite, no second row of controls.
 
-The reason is [#44](https://github.com/EnesYilmazcode/Vacant/issues/44). Vacant
+The reason is #44. Vacant
 draws a straight dashed line to the building and refuses to call it a route,
 because there is no offline routing engine here and there will not be one. That
 refusal reads as honesty only while there is a visible way out to something that
@@ -2443,7 +2443,7 @@ smaller app wearing a principle. The line itself is untouched and #44 stands.
 
 **The button did nothing on an iPhone, for its whole life.** That is the fact
 that settles it rather than the argument.
-[#18](https://github.com/EnesYilmazcode/Vacant/issues/18)'s spec asked for a
+#18's spec asked for a
 `geo:` URI and `js/app.js` shipped one. Apple has never registered a handler for
 `geo:`, on any iOS version; Apple's own Map Links reference documents
 `maps.apple.com` and lists no `geo:` anywhere. An anchor pointing at a scheme
@@ -2467,7 +2467,7 @@ after
 ```
 
 **The chain is decided when the screen renders, not when the button is tapped.**
-[#86](https://github.com/EnesYilmazcode/Vacant/issues/86) asks for a ranked chain
+#86 asks for a ranked chain
 that falls through on failure. An anchor carries one `href`, and a scheme with no
 handler fires no event to fall through on, so there is nothing to catch and
 nothing to retry. The ranking therefore happens in `mapsHref` in `js/install.js`,
@@ -2511,7 +2511,7 @@ your maps app". `docs/research/icons-and-a11y.md` already asked for that.
 Maps' js/` returned 0 at ccd4db5 while the button was still on screen, because
 that commit shortened the visible label to "Maps". The check reported the feature
 gone and the feature was not gone, which is what
-[#78](https://github.com/EnesYilmazcode/Vacant/issues/78) is about: a checklist
+#78 is about: a checklist
 that greps wording measures the wording. `scripts/test/install.test.mjs` now
 greps the capability instead. One test fails if any `geo:` URI comes back into
 `js/`, one fails if the room screen builds a maps URL by hand rather than through
@@ -2548,7 +2548,7 @@ answering "where is it" offline was always true and was never the argument.
 **Decided.** `#chips` is deleted from `index.html`, not hidden. The ranked list
 gains one quiet non-interactive line above the rows, `You asked for 2h00.`, and
 `#back` is the only way to change the duration.
-[#85](https://github.com/EnesYilmazcode/Vacant/issues/85).
+#85.
 
 **What the bar cost, read off the rule that shipped.** `#chips` was
 `min-height: 44px` on the chip plus `.5rem` padding top and bottom plus a 1px
@@ -2611,7 +2611,7 @@ not the 61 px bar coming back.
 
 **Decided.** `navigator.geolocation.watchPosition` starts once the boot fix has
 landed, and every position it delivers goes through the same `useOrigin` and
-`refresh()` path the app already had. [#87](https://github.com/EnesYilmazcode/Vacant/issues/87)
+`refresh()` path the app already had. #87
 option 1. Before this the app asked the phone where it was exactly once, at
 launch, and ranked every answer for the rest of the session from that point: the
 product is one number, `usable = window - walk - packup`, and the walk was
@@ -2693,7 +2693,7 @@ battery measurement exists.** Nothing below has been observed:
 
 - what a coarse watch actually costs over a quarter of an hour of walking
 - whether an installed iOS PWA holds the watch at all, which is
-  [#5](https://github.com/EnesYilmazcode/Vacant/issues/5), and whether it
+  #5, and whether it
   survives the standalone window being backgrounded and returned to
 - how often a phone standing still crosses the 40 m line in practice, which is
   the number `FOLLOW_MS` was guessed against
@@ -2711,8 +2711,8 @@ lands on the same gates.
 
 ## 2026-09-02  The sheet carries the column width, not its children, and #93's reason is struck
 
-**Reverses the layout half of [#93](https://github.com/EnesYilmazcode/Vacant/issues/93),
-landed the same day in [#98](https://github.com/EnesYilmazcode/Vacant/pull/98).** The
+**Reverses the layout half of #93,
+landed the same day in [#98](https://github.com/Aireethebot/RoomRadar/pull/98).** The
 measurements #98 made all stand; one property moved. This entry exists because #93
 and #98 recorded nothing here, so the decision lived only in a CSS comment and a test
 assertion, which is exactly what the next PR overwrites.
@@ -2788,14 +2788,14 @@ the committed blob: 39,039. Piped, over a Windows working tree: 39,042, because 
 checks it out with CRLF and it holds exactly one line ending. With the name passed as an
 argument rather than piped: 39,054, because GNU gzip stores `campus.json\0` in the FNAME
 header, twelve bytes nobody ever downloads. The audit comment on
-[#45](https://github.com/EnesYilmazcode/Vacant/issues/45) quotes 39,054, which is that
+#45 quotes 39,054, which is that
 last form on a Windows checkout and 15 bytes high. Use the piped blob.
 
 ## 2026-09-02  #45 closes: the flow is built, the audit's three reasons are dead, one spike is left
 
-**Decided:** [#45](https://github.com/EnesYilmazcode/Vacant/issues/45) closes.
+**Decided:** #45 closes.
 
-It is the epic recording the app Enes described on 2026-08-26, written so the individual
+It is the epic recording the app the owner described on 2026-08-26, written so the individual
 UI issues had one thing to agree with. Open the site, campus from above, dark, drifting,
 slightly blurred. One question, four durations, a default that is right most of the time.
 The map settles, you are a dot, a line runs to the nearest room that is actually open and
@@ -2815,8 +2815,8 @@ Thanksgiving with the top row saying "till 10:20pm" and no warning anywhere. Fro
 2026-11-26 10:20 the app now paints the gate: **"Thanksgiving Day, campus is closed"**
 over "University offices are closed and most buildings are locked, so a room the schedule
 shows as empty is still a room you cannot get into", and asking for 30 minutes returns
-**0 rows**. [#11](https://github.com/EnesYilmazcode/Vacant/issues/11) and
-[#19](https://github.com/EnesYilmazcode/Vacant/issues/19) did that.
+**0 rows**. #11 and
+#19 did that.
 
 **Reason 3, the basement promise is architectural only, is dead.** There was no manifest
 link, no worker, and `navigator.serviceWorker.controller` was null. Now the worker takes
@@ -2824,16 +2824,16 @@ control on the first load, `caches.keys()` returns `["vacant-shell-216ba00",
 "vacant-data-v1"]`, and with the local server **stopped** and the tab put offline over
 CDP, a full reload boots the app and answers a 30 minute ask with **38 rows**, the first
 of them "University Hall 043, 3 min, free till 12:30pm, 35 seats".
-[#21](https://github.com/EnesYilmazcode/Vacant/issues/21),
-[#22](https://github.com/EnesYilmazcode/Vacant/issues/22) and
-[#23](https://github.com/EnesYilmazcode/Vacant/issues/23) did that.
+#21,
+#22 and
+#23 did that.
 
 **Reason 2, the screen reader is told 245 rooms free on the screen built to say we do not
 know, was never fixed. It was buried, and this commit is the fix.** The printed strip
 counted `hoursKnown && wait === 0`; the spoken sentence, three hundred lines earlier in
 `js/app.js`, counted `wait === 0` alone. Two rules for one word, and only the printed one
 knew about doors. It stopped being reachable because the room safety filter of
-[#9](https://github.com/EnesYilmazcode/Vacant/issues/9) cut every unpublished building
+#9 cut every unpublished building
 out of the index: measured over `data/rooms-1268.json` against the autumn table in
 `data/buildings-hours.json`, the index names 46 buildings and all 46 publish hours, so
 `!row.hoursKnown` is dead against shipped data and no row anywhere reads "hours not
@@ -2868,7 +2868,7 @@ if `js/app.js` spells a free count out by hand again.
 `button "30 min" {}`, `button "1 hour" {}`, `button "2 hours" {}`, `button "rest of day"
 {}`, four identical nodes with nothing saying which one the app is answering. That got
 worse rather than academic with
-[#76](https://github.com/EnesYilmazcode/Vacant/issues/76): the duration is remembered
+#76: the duration is remembered
 now, so with `vacant.duration` set to `"120"` the accent fill lands on "2 hours" for a
 returning user and the tree still said nothing. The four now carry `aria-pressed`, and
 the same dump reads `"30 min" {"pressed":"true"}` against three `"pressed":"false"`, and
@@ -2878,14 +2878,14 @@ the same dump reads `"30 min" {"pressed":"true"}` against three `"pressed":"fals
 the keyboard: the APG pattern is one tab stop for the whole group, entered on the checked
 radio, with the arrow keys moving focus and selection together. This group has none of
 that and deliberately has none of it, because
-[#85](https://github.com/EnesYilmazcode/Vacant/issues/85) deleted the roving tabindex and
+#85 deleted the roving tabindex and
 the arrow keys along with the chip bar, leaving four plain tab stops. Announcing a
 keyboard model the app does not implement is a worse answer than announcing nothing. A
 radio also reads as a choice you confirm later, and these four re-rank campus on the
 press, which is what `aria-pressed` on a button means.
 
 **A missing basemap was a silent black rectangle.**
-[#53](https://github.com/EnesYilmazcode/Vacant/issues/53) asked for a strip reading "No
+#53 asked for a strip reading "No
 campus map on this phone yet." above row one and the string was nowhere in `js/` or
 `index.html`. With `data/campus.json` blocked over CDP the important half already worked,
 the list answered with all 38 rows, but the catch hides the canvas and the sheet rests
@@ -2903,7 +2903,7 @@ first.
 
 ### What is left, and it is one thing
 
-[#5](https://github.com/EnesYilmazcode/Vacant/issues/5), the 30 minute geolocation spike
+#5, the 30 minute geolocation spike
 on a real iPhone. It is the one item #45 itself named as able to force a redesign of the
 flow: two open Apple reports say an installed home-screen web app may not get a fix, and
 if it comes back FAIL then "you are a dot on the map" becomes "pick your building and
@@ -2911,7 +2911,7 @@ then you are a dot", and the flow gains a step before the map settles. Everythin
 the epic survives either answer.
 
 It is not blocked on code. The instrument is built and committed at `spikes/geo.html`,
-from [#58](https://github.com/EnesYilmazcode/Vacant/issues/58): one screenful, no
+from #58: one screenful, no
 scrolling, readable in daylight, printing `permissions.query` state before any prompt,
 the wall-clock elapsed time to a fix, the reported accuracy, and whether
 `navigator.standalone` proves it ran in the installed window rather than a Safari tab. It
@@ -2925,7 +2925,7 @@ issue of its own with a template waiting for numbers.
 ### What this entry does not fix
 
 `boot()` still awaits `current.json` before requesting the room index, which is the round
-trip [#53](https://github.com/EnesYilmazcode/Vacant/issues/53) wanted collapsed into one
+trip #53 wanted collapsed into one
 `Promise.all`. That is the one finding from the audit's smaller list still standing here.
 It is not an honesty defect and it was not a reason #45 stayed open.
 
@@ -2933,7 +2933,7 @@ Two others on that list turned out to be gone already, checked rather than assum
 walk-time pill the audit saw painted on the map is not drawn any more: `fillText` appears
 zero times across `js/map.js`, `js/app.js` and `js/campus.js`, and `drawTarget` carries a
 paragraph saying why it stopped taking a label, under
-[#75](https://github.com/EnesYilmazcode/Vacant/issues/75). And the remembered duration is
+#75. And the remembered duration is
 honoured on the next visit now, which is what #76 landed and what makes the ARIA gap
 above worth fixing rather than academic.
 
@@ -2945,8 +2945,8 @@ verification pass behind it, not a shared line.
 
 ## 2026-09-02  The desk half of the cold-launch spike, and what is still owed to a phone
 
-Issues [#29](https://github.com/EnesYilmazcode/Vacant/issues/29) and
-[#5](https://github.com/EnesYilmazcode/Vacant/issues/5). Both are spikes, both are
+Issues #29 and
+#5. Both are spikes, both are
 blocked on a handset, and both had a body describing an app that no longer exists.
 This entry takes every question off them that a desk can answer, so the phone sitting
 confirms a number rather than producing one from nothing.
@@ -3006,7 +3006,7 @@ features.
 
 The revision comment asks for one. The loop it wanted counted was replaced by the
 wake-driven `createFrameLoop` in `js/map.js` in
-[#94](https://github.com/EnesYilmazcode/Vacant/issues/94), and a settled list asks for
+#94, and a settled list asks for
 **0 frames in three seconds at 1x, 4x and 6x, five runs at each**. An instrument that
 can only print zero teaches its reader that the panel is decoration.
 
@@ -3038,11 +3038,11 @@ rewritten to the index that exists.
 - **#5.** Whether an installed home-screen PWA on current iOS gets a fix at all, how
   long it takes, the accuracy on the Oval, indoors on a middle floor and at the campus
   edge, and whether the grant survives close and reopen.
-  Instrument: https://enesyilmazcode.github.io/Vacant/spikes/geo.html
+  Instrument: https://aireethebot.github.io/Vacant/spikes/geo.html
 - **#29.** The first blit on real GPU-backed canvas, and the "cold everything" state,
   the first launch after install, which on iOS gets its own storage jar and is what a
   real first user sees. Neither has a desk equivalent.
-  Instrument: https://enesyilmazcode.github.io/Vacant/spikes/launch.html
+  Instrument: https://aireethebot.github.io/Vacant/spikes/launch.html
 
 **No phone has been involved in any of this.** Both instruments emit the exact
 DECISIONS block to paste back here.
@@ -3388,7 +3388,7 @@ there, one tap behind the card under **See all 35 in a list**.
 **Whose idea it was, which is the part worth writing down.** Colin, who uses this
 on campus every day and is the only user of it who is not its author, asked for
 "a single button that just finds the nearest empty classroom and if its full u
-swipe and gives u next best". Enes took the call and added the rest: "if you
+swipe and gives u next best". The owner took the call and added the rest: "if you
 don't have a classroom selected, there's no reason to even see a map", the trash
 can on the left, and "remove all the filler text ... the room number is important
 and also the building is important".
@@ -3468,11 +3468,11 @@ lit on the map, and its day.
 **Decided.** The card is a photograph of the classroom, with one plate over it
 carrying the name and the three facts, and the two verdict buttons on its bottom
 corners. 306 of the 425 have one; the other 119 get the same card without a
-picture. Enes: "instead of 160 being the big word here, like have an image of the
+picture. The owner: "instead of 160 being the big word here, like have an image of the
 class, its a great visualization."
 
 **Where they come from, and the one that looks right and is not.** OSU publishes
-these twice. The Registrar's per-room pages, which is the link Enes sent, serve
+these twice. The Registrar's per-room pages, which is the link the owner sent, serve
 them from `/media/<opaque-hash>/` -- the URL cannot be built from a room id, so
 learning it means scraping all 327 pages -- and that copy has **REGISTRAR - 2022**
 burnt into the middle of the frame. OTDI's Learning Spaces directory serves the
@@ -3523,7 +3523,7 @@ half of that column is foreground carpet. Measured, the full-bleed cover build
 was 60% carpet with the screen, the boards and both ends of the room gone.
 Cropping the source makes the column narrower, not wider.
 
-**The fifth shape is Enes's, and it is the one that works: stretch the TOP.**
+**The fifth shape is the owner's, and it is the one that works: stretch the TOP.**
 "could we experiment with a fisheye thing? like it stretches out the top, since
 the top will be covered by the translucence anyways, people won't see so that
 won't hurt too much." The top of the frame is ceiling, it is flat, and the plate
@@ -3632,7 +3632,7 @@ symmetrical.
 
 ### The numbers off the bench, and the last control to come off the screen
 
-**0.55 of the width and 1.10x at the bottom**, picked by Enes on dev/warp.html
+**0.55 of the width and 1.10x at the bottom**, picked by the owner on dev/warp.html
 over Orton Hall 110. Tighter and straighter than the 0.72 and 1.23 first guess:
 less of the room across, but what is there stands up rather than leaning, and
 the height it gives up all comes out of ceiling nobody reads.
@@ -3645,7 +3645,7 @@ to 5.6rem to clear them.
 
 **The list lost its control entirely and lives on a downward throw.** It was a
 pill reading "1 of 35 - see all", then three bars opposite the back arrow, and
-Enes on the second of those: "idk what the 3 bars are for, lowkey I dont think
+The owner on the second of those: "idk what the 3 bars are for, lowkey I dont think
 we need them too much". He is right that an unlabelled glyph is a puzzle, and a
 label would be one more thing to read on a screen whose whole argument is that
 one room is the answer. So it is the one gesture the card was not already using:
@@ -3671,13 +3671,13 @@ genuine 404 as OSU's gap rather than its own failure.
 
 ## 2026-09-08  The tick goes to the way, the back arrow goes, and the bin was never working
 
-Eleven instructions from Enes in one message, and one bug found while proving
+Eleven instructions from the owner in one message, and one bug found while proving
 they landed.
 
 **Decided. Taking a room opens a screen that is the map and nothing else.** The
 tick used to call the same `openRoom()` the list's second tap fires, which is the
 room screen: the day drawn as a calendar, the ranking still under it, the sheet
-over the map. Enes: "once they click check on a room they dont need to see the
+over the map. The owner: "once they click check on a room they dont need to see the
 other rooms tbh, just the arrow pointing them to the room, also maybe the room
 schedule, like the list of other classes is irrelevant." He is right about when
 it stops being relevant. The calendar is how you *choose* a room; by the time you
@@ -3695,7 +3695,7 @@ two taps behind a row of the list.
 
 **Decided. No back arrow on the card, and down goes back to the question.** This
 reverses the down gesture decided in *The answer is one card you swipe* above,
-where down opened the ranking. Enes: "lowkey the back arrow is ugly ... people
+where down opened the ranking. The owner: "lowkey the back arrow is ugly ... people
 will just have to swipe down to go back to the initial screen, but like yea, dont
 have text that says swipe down, it should be something ppl learn."
 
@@ -3732,7 +3732,7 @@ to actually reach the end of the deck with a finger.
 **The plate, in four smaller changes.** Narrower and centred (`max-width: 20rem`,
 `translateX(-50%)`) so it reads as a label ON the photograph rather than a bar
 across it. Frosted -- `backdrop-filter: blur(14px) saturate(1.3)` over a 55%
-ground instead of a flat 78% panel -- to match the reference Enes sent. "no class
+ground instead of a flat 78% panel -- to match the reference the owner sent. "no class
 rest of today" shortened to "no class" on the card and the way only, because the
 long form is what the list rows say and the list has the room to say it. The walk
 glyph dropped from the facts line: "4 min" beside a walking figure was the icon
@@ -3746,7 +3746,7 @@ blur sits well inside it.
 **The way is not a dead end.** It has no back button, no sheet to pull down,
 and on an installed icon no browser chrome behind it either, so without a gesture
 of its own the only way off the last screen of the flow is to relaunch the app.
-Enes is relaxed about that -- "they could just refresh tbh" -- but the fix is the
+The owner is relaxed about that -- "they could just refresh tbh" -- but the fix is the
 gesture the card already has: the plate follows a finger pulled down, and letting
 go goes back a step. From here that is the card that was just taken, with the
 deck still on the same room, so the gesture is an undo and one more swipe is the
@@ -3770,7 +3770,7 @@ README to that header and the chain is measured end to end.
 
 ## 2026-09-08  A menu behind three lines, and the runners-up back under the way
 
-Two corrections from Enes, an hour after the entry above.
+Two corrections from the owner, an hour after the entry above.
 
 **Decided. The corner gets three lines and a menu behind them.** "the top left
 should have the 3 lines thing, and when pressed it should have choices like to go
@@ -3819,7 +3819,7 @@ one gesture is one too many, so `attachWaySwipe()` is gone.
 
 **One button, one size.** The menu came out 44px in a bordered disc on the way
 and 60px bare on the card, because the way inherited #back's rule and the card
-had its own. Enes, on two consecutive screens in the PR: "in the 3rd picture the
+had its own. The owner, on two consecutive screens in the PR: "in the 3rd picture the
 hamburger icon like the 3 lines is different, make image 3 match image 2." Both
 screens carry the bare 60px one now; the drop shadow is what the disc was for,
 and it holds over a photograph and a night map alike. `scripts/shoot.mjs`
@@ -3908,7 +3908,7 @@ on a Thursday at 2:15pm. `#dev1` and `?dev=dev1` do the same, because the
 difference between `?dev=1` and `?dev1` is one character and all three get typed.
 
 **Why it is not just the panel.** `?dev=1` opens on the live minute, and the
-live minute is the problem. Enes asked for this at 10pm: every building on
+live minute is the problem. The owner asked for this at 10pm: every building on
 campus is shut, the app refuses to rank, and it is right to. There is nothing on
 any screen to look at, and getting to something worth looking at is four
 controls in a panel that has to load first. A scene is those four controls
@@ -4042,7 +4042,7 @@ shipped buildings. Measured against the outlines in `data/campus.json`, a
 They are all doors; `Description` says what the door faces.
 
 **This does not fix the detour bias, and it moves the aggregate the wrong way.**
-[#115](https://github.com/EnesYilmazcode/Vacant/issues/115) measured OSU's own
+#115 measured OSU's own
 pedestrian network at 1.49x the straight line at the median, running 3.84
 minutes above Vacant; this change makes Vacant's walks shorter. The two are
 errors in different terms of the same estimate. The endpoint was wrong and is
@@ -4080,7 +4080,7 @@ committed 21 KB file, offline, with the old estimate kept as the fallback.
 
 **Decided against three alternatives, and the third is the close one.**
 
-Not Google. [#115](https://github.com/EnesYilmazcode/Vacant/issues/115)'s
+Not Google. #115's
 research note priced it: cost, an online dependency, a privacy transfer on every
 ranked query, and map-policy constraints, for a provider whose consumer numbers
 this project could not use as ground truth anyway.
@@ -4121,7 +4121,7 @@ new `walkMetres`, which returns routed metres where the graph reaches and
 `approachMetres x DETOUR` where it does not. This is the separation the research
 note asked for in as many words: while one constant stood for both "campus paths
 bend" and "people walk at 78 m a minute", neither could be fitted without moving
-the other. [#26](https://github.com/EnesYilmazcode/Vacant/issues/26), the
+the other. #26, the
 ground-truth walk, now has one quantity to fit instead of two summed into a
 fudge factor.
 
@@ -4137,7 +4137,7 @@ requirement the issue states and which no online provider could have met.
 of the app grows 23.1%, which is the largest single addition it has taken. The
 geometry between two junctions is thrown away to afford it: the file carries how
 many metres join two junctions and not the shape of them, which is only
-acceptable because [#44](https://github.com/EnesYilmazcode/Vacant/issues/44)
+acceptable because #44
 already settled that the line on the map is a direction and not a route.
 
 **Three figures moved as a consequence and are not behaviour changes.** A ranked
@@ -4164,7 +4164,7 @@ accessible-routing option would need. Full write-up, with the commands, in
 Vacant can say "4 minutes" with no signal and cannot say "turn right at 18th".
 That asymmetry is not an oversight, it is the shape of `data/walk-graph.json`:
 the file carries how many metres join two junctions and not the shape of them,
-because [#44](https://github.com/EnesYilmazcode/Vacant/issues/44) settled that
+because #44 settled that
 the line on the map is a direction and not a route. A provider with the geometry
 and the street names has to be asked for turn-by-turn, and this adds one.
 

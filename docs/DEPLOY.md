@@ -1,7 +1,7 @@
 # Deploying Vacant
 
 GitHub Pages serves Vacant from the root of `main` at
-<https://enesyilmazcode.github.io/Vacant/>. Push to `main` to publish.
+<https://aireethebot.github.io/Vacant/>. Push to `main` to publish.
 `.nojekyll` tells Pages to serve the static files directly. The browser loads
 the HTML, JavaScript modules and data files from that same origin.
 

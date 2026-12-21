@@ -7,7 +7,7 @@ order: 22
 depends_on: pwa-manifest-and-icons, result-screen, room-index-and-current-json
 ---
 
-The shell is about 60 KB that changes when Enes deploys. `rooms-<term>.json` is 27 to 33 KB gzipped that changes weekly and changes identity at term rollover. One cache and one strategy cannot serve both: a shell bumped on every deploy would re-download the room index for nothing, and a rarely bumped data cache would pin an installed icon to an old `app.js` forever.
+The shell is about 60 KB that changes when the owner deploys. `rooms-<term>.json` is 27 to 33 KB gzipped that changes weekly and changes identity at term rollover. One cache and one strategy cannot serve both: a shell bumped on every deploy would re-download the room index for nothing, and a rarely bumped data cache would pin an installed icon to an old `app.js` forever.
 
 ### What to do
 
@@ -45,7 +45,7 @@ Three fetch paths:
 
 ### Done when
 
-- [ ] `sw.js` is at the repo root, resolves at `https://enesyilmazcode.github.io/Vacant/sw.js` with HTTP 200, and is registered from `app.js` with `{ scope: '/Vacant/', updateViaCache: 'none' }`
+- [ ] `sw.js` is at the repo root, resolves at `https://aireethebot.github.io/Vacant/sw.js` with HTTP 200, and is registered from `app.js` with `{ scope: '/Vacant/', updateViaCache: 'none' }`
 - [ ] `SHELL_ASSETS` contains exactly `/Vacant/`, `/Vacant/index.html`, `app.css`, `app.js`, `manifest.webmanifest`, `apple-touch-icon.png` and `data/buildings.json`, each as a `/Vacant/`-prefixed absolute path
 - [ ] Shell requests are served cache-first with a background update; `data/rooms-*.json` is stale-while-revalidate
 - [ ] A navigation request to `/Vacant/does-not-exist` and a navigation with the network offline both render the cached shell, not a Pages 404 and not the browser offline page
@@ -65,4 +65,4 @@ The stamp has a hole worth closing deliberately. A `GITHUB_TOKEN` push does not 
 
 A deploy is invisible for up to 10 minutes because of `max-age=600`, so the two-launch check needs a wait between deploys or it measures the wrong thing.
 
-Storage quota is not worth designing around: Safari 17+ gives one origin up to 60% of disk. The shared `enesyilmazcode.github.io` origin is worth designing around. A future root-scoped worker on the portfolio would overlap `/Vacant/`; the most specific registration wins so Vacant's survives, but every `localStorage` key still needs the `vacant.` prefix to avoid colliding with Finder.
+Storage quota is not worth designing around: Safari 17+ gives one origin up to 60% of disk. The shared `aireethebot.github.io` origin is worth designing around. A future root-scoped worker on the portfolio would overlap `/Vacant/`; the most specific registration wins so Vacant's survives, but every `localStorage` key still needs the `vacant.` prefix to avoid colliding with Finder.
