@@ -334,7 +334,7 @@ test('the route starts from the user only when the fix is GPS', () => {
   }
 });
 
-// #52's done-when was `grep -c 'Open in Maps' js/` returns 0. It passed at
+// The original done-when was `grep -c 'Open in Maps' js/` returns 0. It passed at
 // ccd4db5 because the label had been shortened to "Maps" while the button was
 // still there, so the check reported the feature gone and the feature was not.
 // These two grep the capability instead of the wording.

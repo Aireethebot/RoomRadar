@@ -1,10 +1,10 @@
-// The #29 decision, computed from recorded runs.
+// The earlier decision, computed from recorded runs.
 //
 // The state selector offers three launches and only two of them are launches
 // with no warm process behind them. The first version counted `cold process`
 // alone, so somebody who recorded five runs the page's own way, as
 // "cold everything, first launch after install", was told "No cold process runs
-// recorded" and got no verdict at all. "cold everything" is the case #29 is
+// recorded" and got no verdict at all. "cold everything" is the case an earlier issue is
 // actually asking about, so it counts, and the split is printed beside the
 // median rather than pooled silently.
 

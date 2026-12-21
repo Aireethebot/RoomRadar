@@ -14,7 +14,7 @@
 //
 // It throttles the CPU. Emulation.setCPUThrottlingRate slows the renderer's
 // JavaScript by the given factor and leaves timers and the network alone, which
-// is the right shape for #29's question: a phone is not a slow network, it is a
+// is the right shape for the original question: a phone is not a slow network, it is a
 // slow core.
 //
 // Every run is a fresh browser process. A second navigation in the same process
@@ -22,8 +22,8 @@
 // describing a launch nobody performs.
 //
 // It counts the app's OWN requestAnimationFrame callbacks, by wrapping the
-// function before any page script runs. #29's revision comment asks for a frame
-// loop instrument; createFrameLoop in js/map.js already fixed that in #94 and
+// function before any page script runs. The original revision comment asks for a frame
+// loop instrument; createFrameLoop in js/map.js already fixed that in an earlier issue and
 // this is what proves it, rather than a second instrument on the phone.
 //
 // Half the clock is pinned and half is not. The date has to be fixed, because
@@ -225,7 +225,7 @@ async function once(url, origin, rate) {
   }
 }
 
-// The lever neither #29 nor its revision comment names. boot() awaits
+// The lever neither an earlier issue nor its revision comment names. boot() awaits
 // current.json before it can ask for the room index, because current.json is
 // the file that names the index. On localhost that wait is a few ms and reads
 // like nothing; on cellular it is a whole round trip in front of the biggest

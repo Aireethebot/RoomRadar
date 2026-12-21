@@ -178,7 +178,7 @@ test('storage.persist is asked once and nothing branches on the answer', () => {
   assert.match(source, /onReady\(doc, \(\) => \{\s*ready = true;\s*close\(\);\s*persist\(nav\);/);
 });
 
-// Issue #23 asked for the cold start to fire geolocation in the same tick as the
+// An earlier issue asked for the cold start to fire geolocation in the same tick as the
 // data fetch, so the two waits overlap instead of queueing. They do, but boot()
 // in js/app.js is what does it, and until this test nothing held that in place.
 // Measured on a cold load at 393x852: geolocation at 60 ms, the first fetch at

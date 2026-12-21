@@ -138,7 +138,7 @@ const nineRows = () => [
 ];
 
 test('a timed booking with no weekday is blocked on all seven days, never left free', () => {
-  // Issue #33. This is the failure the whole project exists to prevent: Dreese
+  // This is the failure the whole project exists to prevent: Dreese
   // 280 reading free all Summer morning while it teaches four CSE labs.
   const { rooms, stats } = invert(nineRows());
 

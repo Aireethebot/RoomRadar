@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { countSections, stripInstructors } from '../snapshot-term.mjs';
 
 // Shaped exactly like a live search page, including the trap: instructors hang
-// off meetings, not off sections. Issue #2 documented section.instructors, which
+// off meetings, not off sections. An earlier issue documented section.instructors, which
 // is empty on every page measured, so stripping only that path publishes every
 // address in the archive.
 const page = () => ({

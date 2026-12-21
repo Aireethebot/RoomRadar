@@ -5,7 +5,7 @@
 // the way every other app.js behaviour in this suite is, because that file
 // reaches for `document` at import time and cannot be imported here.
 //
-// Why this file is as long as it is. Issue #87 is a change to what the app does
+// Why this file is as long as it is. An earlier issue is a change to what the app does
 // while nobody is holding a phone in front of it, and the one measurement that
 // would settle it — battery over a fifteen minute walk — has not been taken.
 // These tests are the only evidence there is, so each gate gets one that fails
@@ -129,7 +129,7 @@ test('the picker and the about pane hold, because the list is not what is on scr
 // ------------------------------------------------------- the wiring, as text
 
 test('the watch exists at all', () => {
-  // `grep -rn "watchPosition" js/` returned nothing when #87 was filed, which is
+  // `grep -rn "watchPosition" js/` returned nothing when an earlier issue was filed, which is
   // the whole bug: one fix at boot, and every walk figure for the rest of the
   // session measured from a place the student had already left.
   // The calls moved into createWatch when the handle was extracted, so what
@@ -197,7 +197,7 @@ test('a loose reading wins once the tight one is old, and with nothing to compar
 });
 
 test('the off-campus circle runs on every accepted position, not only the first', () => {
-  // #87 names this: a student who walks out of OFF_CAMPUS_KM with the app open
+  // An earlier issue names this: a student who walks out of OFF_CAMPUS_KM with the app open
   // used to keep a ranking measured from the last point inside it, and never
   // saw the note. One function, called from both paths.
   assert.match(LOCATION, /export const offCampus = \(here\) =>/);
@@ -313,7 +313,7 @@ const gps = { lat: 39.9995, lon: -83.013, source: 'gps' };
 
 test('the handle it clears is the handle it opened', () => {
   // clearWatch(0) passes every source scan ever written and stops nothing. It is
-  // the headline battery risk in #87 and it survived the first suite.
+  // the headline battery risk in an earlier issue and it survived the first suite.
   const geo = fakeGeo();
   geo.watchPosition = () => 7;
   const w = createWatch({ geolocation: () => geo, visible: shown, onFix() {}, onError() {} });

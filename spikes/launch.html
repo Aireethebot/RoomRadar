@@ -111,7 +111,7 @@ const up = (p) => '../' + p;
 const PARSES = 7;
 
 // The Oval, the app's own fallback origin. The first answer has to start
-// somewhere and geolocation is not part of what #29 is timing.
+// somewhere and geolocation is not part of what an earlier issue is timing.
 const OVAL = { lat: 39.9995, lon: -83.013 };
 const NEEDED = 30;
 
@@ -131,7 +131,7 @@ let runs = load(RUNS_KEY, []);
 let baseline = load(BASE_KEY, null);
 let last = null;
 
-// Only the first run in a page context pays the cold JIT that #29 is asking
+// Only the first run in a page context pays the cold JIT that an earlier issue is asking
 // about. Run the button twice without reloading and the second parse is warm,
 // which is a smaller number describing a launch that never happens.
 let contextRuns = 0;
@@ -175,7 +175,7 @@ const BLITS = 6;
 // enough that the cost is the transfer and not the call.
 const PATCH = 512;
 
-// The map half of #29's revision comment: does the canvas allocation succeed,
+// The map half of the original revision comment: does the canvas allocation succeed,
 // is it GPU backed, what does the first blit cost against the later ones, how
 // big is the raster, and how long does buildBasemap take.
 //
@@ -420,7 +420,7 @@ function paintFacts(r) {
         ? '<span class="ok">' + kb(n.encoded) + ' over the wire, ' + kb(n.decoded) + ' decoded</span>'
         : '<span class="warn">' + kb(n.decoded) + ' uncompressed, this server sent no gzip</span>';
 
-  // #29's acceptance box asks for an index of at least 900 rooms, on the
+  // The original acceptance box asks for an index of at least 900 rooms, on the
   // reasoning that a one-bucket sample understates the parse. That bar cannot
   // be met and never will be. The bucket sample is gone: this is a full harvest
   // of the term, and the build then deletes rooms on purpose, by type, in a
@@ -493,7 +493,7 @@ function paintMap(r) {
     '<p class="note">' + m.blit.line + '</p>' +
     '<p class="note">' + m.backing.line + '</p>' +
     // The fifth instrument the revision comment asks for, and the one that
-    // should not be built. #94 replaced the unconditional loop with a
+    // should not be built. An earlier issue replaced the unconditional loop with a
     // wake-driven one in js/map.js createFrameLoop. Driven headlessly on this
     // repo at 216ba00 through scripts/launch-desktop.mjs, with
     // requestAnimationFrame wrapped before any page script, a settled list

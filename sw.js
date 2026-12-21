@@ -78,7 +78,7 @@
 // downloads, and it is worth naming the two halves separately.
 //
 // The shell grew 7,028: 4,000 of it is js/route.js, which decodes the graph and
-// searches it, and the rest is the comment in js/engine.js recording what #115
+// searches it, and the rest is the comment in js/engine.js recording what an earlier issue
 // measured and why DETOUR no longer lives inside walkMinutes.
 //
 // The data grew 21,594, all of it data/walk-graph.json, and that is a 23.1%

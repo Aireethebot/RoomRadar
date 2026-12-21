@@ -14,7 +14,7 @@
 // depends on it can change without anybody being told.
 //
 // No real position is used or committed. The standing points are a deterministic
-// grid over the published building envelope, which is what #115 asks for.
+// grid over the published building envelope, which is what an earlier issue asks for.
 
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';

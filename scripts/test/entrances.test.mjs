@@ -182,7 +182,7 @@ test('walking to an offset is walking to the coordinate it came from', () => {
   const origins = [
     { lat: 39.9995, lon: -83.013 }, // the Oval
     { lat: 40.0075, lon: -83.0295 }, // north west, off the slice
-    { lat: 39.9612, lon: -82.9988 }, // downtown, the issue #60 origin
+    { lat: 39.9612, lon: -82.9988 }, // downtown, the earlier issue origin
     { lat: 40.0023, lon: -83.0158 }, // standing on Dreese itself
   ];
   const R = 6371008.8;

@@ -252,7 +252,7 @@ test('a zoom with no anchor holds the centre still', () => {
   assert.equal(out.cy, CENTRE.cy);
 });
 
-// --- fit, which is issue #51 ---
+// --- fit ---
 
 test('fitPair puts you and the room on screen with padding', () => {
   const you = [40000, 30000];
@@ -310,7 +310,7 @@ test('fitPair does not mutate its inputs', () => {
   assert.deepEqual(room, [49000, 36000]);
 });
 
-// --- footprints, the render half of issue #50 ---
+// --- footprints, the render half of an earlier issue ---
 
 // Two unit squares, delta encoded, one at 100,100 and one 40 grid steps east.
 const CAMPUS = {
@@ -427,7 +427,7 @@ test('the target takes the footprint it is given', () => {
 
 test('the map draws no text, on any length of line', () => {
   // The pill used to be drawn at the midpoint of any line long enough to hold
-  // it, and this second pair is that case: it drew "1 min walk" before #75.
+  // it, and this second pair is that case: it drew "1 min walk" before an earlier change.
   // The minutes come out of walkMinutes, which multiplies the straight-line
   // metres by DETOUR = 1.3, so the pill answered for a path 30% longer than the
   // dashed line it was sitting on. The row already says the same number without
@@ -587,7 +587,7 @@ function fakeFrames() {
 }
 
 test('a settled screen costs one frame and then nothing', () => {
-  // The defect in #75, reduced: nothing is moving, so draw says it wants no
+  // The defect in an earlier issue, reduced: nothing is moving, so draw says it wants no
   // more frames. Before the fix this counted 290 callbacks in 2 seconds; the
   // ceiling here is 1, and the loop pumped 120 times cannot exceed it.
   const clock = fakeFrames();

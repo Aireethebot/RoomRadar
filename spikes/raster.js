@@ -1,7 +1,7 @@
 // What the launch spike concludes about the map raster, kept out of the HTML so
 // node --test can drive it.
 //
-// The revision comment on #29 asks four things the timing panel cannot answer:
+// The revision comment on an earlier issue asks four things the timing panel cannot answer:
 // does the canvas allocation succeed, is it GPU backed, what does the first blit
 // cost against every later one, and how big is the raster. Three of those are
 // verdicts rather than numbers, and an untested verdict is a sentence somebody
@@ -27,7 +27,7 @@ const SOFTWARE_RATIO = 1.25;
 const ms = (n) => Math.round(n * 100) / 100;
 
 // The first draw of a raster uploads it. Every later draw of the same raster
-// does not. That gap, not the absolute number, is what #29 is asking for.
+// does not. That gap, not the absolute number, is what an earlier issue is asking for.
 export function blit(samples) {
   if (!samples || samples.length === 0) {
     return { first: null, later: null, extra: null, ratio: null, n: 0, line: 'No blit was recorded.' };

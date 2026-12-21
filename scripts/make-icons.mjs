@@ -33,7 +33,7 @@ const FAVICON_DOT = 0.5;
 
 // The spike pages get a ring, not the app's filled dot.
 //
-// #5 is run by adding spikes/geo.html ITSELF to the home screen, because the
+// an earlier issue is run by adding spikes/geo.html ITSELF to the home screen, because the
 // app icon opens /RoomRadar/ in a window with no address bar and nothing in the
 // app links to a spike page. So the phone ends up carrying two Vacant icons
 // side by side, and two identical ones would be a coin toss on every launch of

@@ -13,7 +13,7 @@
 // What survives is 5,242 nodes and 7,977 edges: every junction on campus, and
 // how many metres of pavement joins each pair. Not a map. The shape of the path
 // between two junctions is gone, because the app quotes a walk and never draws
-// one -- #44 settled that the line on the map is a DIRECTION, not a route.
+// one -- an earlier issue settled that the line on the map is a DIRECTION, not a route.
 
 const R = 6371008.8;
 const rad = (deg) => (deg * Math.PI) / 180;

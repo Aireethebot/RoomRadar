@@ -155,7 +155,7 @@ test('a duplicate that only shows up later is collapsed by the next alert', () =
   assert.equal(r.status, 0, r.stderr);
   assert.deepEqual(r.open, ['63']);
   assert.deepEqual(kind(r, 'close'), ['issue close 64']);
-  // And the survivor still gets the alert, so the streak is visible on #63.
+  // And the survivor still gets the alert, so the streak is visible.
   assert.match(r.lastComment, /<!-- vacant-ops:room-index-build-failed -->/);
 });
 

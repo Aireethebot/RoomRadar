@@ -118,7 +118,7 @@ let samples = load();
 let last = null;
 
 // navigator.standalone and the display-mode query disagree across iOS versions,
-// and #5 turns on which window the test actually ran in, so both are shown and
+// and an earlier issue turns on which window the test actually ran in, so both are shown and
 // a disagreement is called out rather than resolved.
 function standaloneReadings() {
   const legacy = 'standalone' in navigator ? navigator.standalone === true : null;
@@ -224,7 +224,7 @@ async function run() {
     if (last) { last.late = lateNote; paint(); }
   };
 
-  // Call A is #5's exact configuration. maximumAge 0 forces a real fix.
+  // Call A is the original exact configuration. maximumAge 0 forces a real fix.
   const a = await fix({ enableHighAccuracy: false, timeout: FIX_TIMEOUT_MS, maximumAge: 0 }, onLate);
   // Call B is the app's live configuration. If maximumAge is doing anything at
   // all, B comes back carrying A's own timestamp and costs no measurable time.
@@ -308,7 +308,7 @@ function markdown() {
   const denied = samples.some((s) => s.a.code === 1);
   const watchdogged = samples.some((s) => s.a.outcome === 'WATCHDOG');
   const anyFix = oks.length > 0;
-  // #5 says an ambiguous result counts as FAIL, so a mixed run is not a pass.
+  // An earlier issue says an ambiguous result counts as FAIL, so a mixed run is not a pass.
   const verdict = !anyFix || denied || watchdogged || oks.length !== samples.length ? 'FAIL' : 'PASS';
   const lates = samples.filter((s) => s.late);
 

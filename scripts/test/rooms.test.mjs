@@ -300,7 +300,7 @@ test('every room in the committed index resolves against buildings.json', () => 
   }
 });
 
-// --- regressions found by the PR #38 review ---
+// --- regressions found by the PR review ---
 
 test('propagation is idempotent with TWO halves, which is where it broke', () => {
   // The old idempotence test used ONE half, exactly the shape that hides this.

@@ -50,7 +50,7 @@ test('nulls are represented rather than collapsed', () => {
   assert.notEqual(k, meetingKey(section(), meeting({ facilityId: null, startTime: null })));
 });
 
-// --- the subject field, issue #55 ---
+// --- the subject field ---
 
 // Shaped like a live search page: data.courses rows are { course, sections },
 // and the two subject fields disagree.

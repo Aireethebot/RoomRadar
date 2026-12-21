@@ -133,12 +133,12 @@ const OVAL = { lat: 39.9995, lon: -83.013 };
 //
 // Departmental is what that risk moved to. 98 of the 425 shipped rooms are
 // absent from the Registrar's general-assignment list, they are the rooms whose
-// door is locked by preference rather than by a published schedule, and #26's
+// door is locked by preference rather than by a published schedule, and an earlier issue's
 // own comment names one: HH0120C, an 8 seat departmental conference room. The
 // app labels them and ranks them below every general-assignment room, and
 // nothing has ever checked whether a student can get into one.
 //
-// `type-1B` now also requires the room to be off that list, which is what #26's
+// `type-1B` now also requires the room to be off that list, which is what an earlier issue's
 // done-when asked for all along. Plain type 1B is 309 of the 425 rooms and the
 // old bucket filled itself with ordinary centrally-scheduled classrooms the
 // `published-hours` quota already covers.
@@ -559,7 +559,7 @@ function act({ act: what, id }) {
   if (!r) return;
   if (what === 'tap') {
     if (r.visit) { r.visit = null; save(walk); render(); return; }
-    // Tapping starts the stopwatch #26 wants run from the row to the door.
+    // Tapping starts the stopwatch an earlier issue wants run from the row to the door.
     if (!r.tapAt) r.tapAt = new Date().toISOString();
     else r.tapAt = null;
     save(walk); render(); return;
@@ -567,7 +567,7 @@ function act({ act: what, id }) {
   if (what === 'cancel') { r.tapAt = null; save(walk); render(); return; }
   if (what === 'undo') { r.visit = null; r.tapAt = null; save(walk); render(); return; }
   if (what === 'locked') {
-    // Refuse to guess which door. The five error buckets #26 asks for only sum
+    // Refuse to guess which door. The five error buckets an earlier issue asks for only sum
     // to twenty if locked-building and locked-room stay separate.
     const el = $('list').querySelector('[data-locked="' + id + '"]');
     if (el) el.hidden = false;

@@ -151,7 +151,7 @@ test('an empty BLDG_NAME falls back to FormalName instead of shipping ""', () =>
   assert.equal(buildIndex([row]).byCode.get('500').name, 'Real Name');
 });
 
-// --- the launch subset, issue #54 ---
+// --- the launch subset ---
 
 const FULL = {
   '003': { name: 'Arps Hall', short: 'AH', lat: 40.0, lon: -83.01, km_from_oval: 0.2, address: 'x', city: 'Columbus', campus: 'Columbus', floors: 5, status: 'Active' },
@@ -256,7 +256,7 @@ test('the launch subset carries doors when entrances are supplied', () => {
   assert.deepEqual(Object.keys(small['279']), ['name', 'lat', 'lon']);
 });
 
-// --- building codes on the map, issue #50 ---
+// --- building codes on the map ---
 
 test('a short building code is padded to the three digits room.b uses', () => {
   // data/footprints.draft.json ships the unpadded form, and joining on it

@@ -5,7 +5,7 @@
 //
 // js/engine.js quoted a walk as `straight-line metres x DETOUR 1.3 / 78`. The
 // 1.3 was never fitted -- the comment above it says GUESS -- and one constant
-// cannot see a river, a stadium, a rail corridor or a fence. #115 measured what
+// cannot see a river, a stadium, a rail corridor or a fence. Testing measured what
 // that costs against OSU's own routing service: its pedestrian network runs
 // 1.49x the straight line at the median and 2.15x at the 90th percentile, and
 // replaying the real ranking over 238 weekday scenarios changed the first

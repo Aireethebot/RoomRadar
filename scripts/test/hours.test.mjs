@@ -198,7 +198,7 @@ function readIfPresent(url) {
   return existsSync(url) ? readFileSync(url, 'utf8') : null;
 }
 
-// --- regressions found by the PR #32 review ---
+// --- regressions found by the PR review ---
 
 test('a combined day cell is reported missing, never shipped as closed', () => {
   // A panel rendering one <li> for "Monday-Thursday" yields FOUR days found and

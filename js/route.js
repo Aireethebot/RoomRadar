@@ -7,14 +7,14 @@
 //
 // It is a distance graph and not a map. The shape of the pavement between two
 // junctions is not in the file -- only how many metres of it there are -- so
-// nothing here can draw a route, and js/map.js still draws the direction #44
+// nothing here can draw a route, and js/map.js still draws the direction an earlier issue
 // decided on.
 //
 // WHAT IT IS NOT. This is not ground truth. It is OSU's published network, and
 // the best that can be said for it is that it agrees with OSU's own routing
 // service better than the constant it replaced: over 230 control walks, a
 // median 33 m against 43 m, and 112 of 1,125 building pairs put in a different
-// order against 142. Nobody has walked a route and timed it; #26 is still the
+// order against 142. Nobody has walked a route and timed it; an earlier issue is still the
 // measurement that would settle the pace, and this changes only the geometry.
 
 // How far from a standing point the app will look for a path to start on.

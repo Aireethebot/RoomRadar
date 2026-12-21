@@ -26,7 +26,7 @@ export const WALK_MPM = 78;
 // grid, inside the 1.15 to 1.45 pedestrian circuity range.
 export const DETOUR = 1.3;
 
-// Neither of the two has been fitted, and the ground-truth walk in #26 is the
+// Neither of the two has been fitted, and the ground-truth walk in an earlier issue is the
 // measurement that would fit them. Two things to know before anyone does.
 //
 // The pair is exactly one metre to one second right now: 1.3 / 78 of a minute
@@ -53,7 +53,7 @@ export const DETOUR = 1.3;
 // percentile, and 85 m at PAES, which at these constants is 44, 62 and 85
 // SECONDS. That figure is now an upper bound on a corridor rather than a claim
 // about the approach, because the approach stops at the right place. Subtract
-// it before moving either number. The 38 s and 1 min 45 s in #26 are both low,
+// it before moving either number. The 38 s and 1 min 45 s in an earlier issue are both low,
 // and the stadium the second one names is dropped by the safety filter and
 // never quoted at all.
 //
@@ -177,7 +177,7 @@ export const PREFERRED_TYPES = ['1B', '1C', '1A', 'LCTR', 'SMNR'];
 // The 96% is corroboration, not the criterion.
 //
 // Ranking them lower was tried first and did not work, which is the other half
-// of the argument. Issue #89 put `ga` in tierOf and departmental rooms fell
+// of the argument. An earlier issue put `ga` in tierOf and departmental rooms fell
 // from 12.8% of row one to 0.0%, top ten 30.8% to 0.3%. They were already at
 // the bottom of every list, and the report from actually using the app was
 // still that lab rooms never work. A room ranked last is a room still shown.
@@ -211,7 +211,7 @@ export const SECONDARY_TYPES = ['5K', '6L', '2J', '5C'];
 // the Registrar's general-assignment list, so every one of them is centrally
 // scheduled and open. It is a badly sized one. The 55 lecture halls run 48 to
 // 727 seats, median 100, against 0 to 271 and a median of 34 for the 309
-// classrooms, and issue #62 caught the top of that range in the wild: from the
+// classrooms, and an earlier issue caught the top of that range in the wild: from the
 // Oval on a Saturday, Independence Hall 100 and its 727 seats ranked first.
 const TYPE_ORDER = { '1B': 0, SMNR: 1, '1A': 1, LCTR: 2, '1C': 2 };
 const PREFERRED = new Set(PREFERRED_TYPES);
@@ -272,7 +272,7 @@ export function distanceMetres(a, b) {
 // the Theatre, Film and Media Arts Building, whose four doors are all "Under
 // Construction".
 //
-// This does NOT fix the detour bias. #115 measured OSU's own pedestrian network
+// This does NOT fix the detour bias. Testing measured OSU's own pedestrian network
 // running 1.49x the straight line at the median, and correcting the endpoint
 // moves the answer the other way: MEASURED over six public origins and the 46
 // buildings, the nearest door is 23.3 m closer than the centroid on average, and
@@ -310,7 +310,7 @@ export function approachMetres(origin, building) {
 // The fallback is per ORIGIN and not per building: js/route.js returns no field
 // at all rather than a field with holes in it, so one ranking is never half
 // routed and half estimated. Mixing the two inside one list is the failure mode
-// #115 names, because the models disagree by a median 35 m and the list is
+// an earlier issue names, because the models disagree by a median 35 m and the list is
 // sorted on the difference.
 export function walkMetres(origin, building, code, field) {
   const routed = field?.metresTo(code);
@@ -322,9 +322,9 @@ export function walkMetres(origin, building, code, field) {
 //
 // DETOUR used to live in here, which is what made the two unseparable: one
 // number stood for both "campus paths bend" and "people walk at 78 m a minute",
-// and #115's measurement could not move either without moving the other. The
+// and the original measurement could not move either without moving the other. The
 // geometry is now upstream in walkMetres, so this is the one place a fitted
-// walking speed would land -- and #26, the ground-truth walk, is still the
+// walking speed would land -- and an earlier issue, the ground-truth walk, is still the
 // measurement that would fit it.
 export const walkMinutes = (walked) => Math.ceil(walked / WALK_MPM);
 
@@ -650,12 +650,12 @@ export function typeRank(type) {
 //
 // It is a tiebreak and not a score term, so it only fires at an equal walk and
 // window, and that bound is the honest limit of what it buys. On the Saturday
-// of issue #62 it does NOT move Independence Hall 100 off row one: measured at
+// of an earlier issue it does NOT move Independence Hall 100 off row one: measured at
 // 09:00, 12:00, 14:00 and 17:00 on 2026-09-19, IH0100 (727 seats) is a 5 minute
 // walk from the Oval and the next free room is 7, so no tiebreak can reach
 // across the gap. Moving that row needs a minute-priced capacity penalty in
 // scoreOf, and that price is a free parameter with nothing behind it until the
-// ground-truth walk in #26 supplies one.
+// ground-truth walk in an earlier issue supplies one.
 const seatRank = (seats) => (seats == null ? Number.MAX_SAFE_INTEGER : seats);
 
 // Distance and window in the same unit, so a big surplus can buy a short
@@ -707,15 +707,14 @@ export const SCREEN_ROWS = 10;
 // calls rank() and rank() has no radius and no fold.
 //
 // The radius. From a downtown origin the first row was Pomerene Hall at a 71
-// minute walk and the last rendered row was 77 minutes, which is issue #60.
+// minute walk and the last rendered row was 77 minutes.
 //
 // The fold. Walk is cached per building, so every room in one building carries
 // the same walk and compareRows ties them through tier and score and hands them
 // back consecutively. MEASURED from the Oval every half hour Mon to Fri
 // 2026-09-14 to 18 at a 30 and a 60 minute ask, over the 406 samples that had
 // any rows: 37.1 rows across 9.2 buildings, the longest same-building run 11.5
-// rows, and at 20:00 on the Friday 28 consecutive rows were Enarson. That is
-// issue #62.
+// rows, and at 20:00 on the Friday 28 consecutive rows were Enarson.
 //
 // Nothing is reordered and nothing is rescored. Rows come out in the order they
 // went in with rows removed, so row one of a shaped list is row one of the

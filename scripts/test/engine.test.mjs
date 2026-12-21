@@ -92,7 +92,7 @@ test('a gap you cannot reach in time yields a non-positive number', () => {
 
 test('walk time is pace and nothing else, and rounds up', () => {
   // walkMinutes takes the metres you will WALK. It held the detour constant
-  // until #115, which is what made the two impossible to fit separately.
+  // until an earlier issue, which is what made the two impossible to fit separately.
   assert.equal(walkMinutes(0), 0);
   assert.equal(walkMinutes(78), 1, 'a minute of walking is a minute');
   assert.equal(walkMinutes(79), 2, 'and every rounding here breaks pessimistic');
@@ -374,7 +374,7 @@ test('a room with no seat count reports null rather than inventing one', () => {
   assert.equal(row.seats, null);
 });
 
-// --- regressions found by the PR #36 review ---
+// --- regressions found by the PR review ---
 
 test('a room occupied right now never outranks one that is free now', () => {
   // The failure: you ask for two hours at 9:00, and are sent on a seven minute
@@ -499,7 +499,7 @@ test('the tier order encodes all three decisions the project already made', () =
   assert.equal(tierOf({ hoursKnown: true, wait: 0, meetsNeed: true, ga: null }), 0);
 });
 
-// --- regressions found by the PR #38 review ---
+// --- regressions found by the PR review ---
 
 test('a block from a session that is not running today is not busy today', () => {
   // Measured on the shipped index: 287 busy tuples on a November date belong to
@@ -560,7 +560,7 @@ test('cap 0 means unknown and must not render as a confident zero', () => {
   assert.equal(real.seats, 46, 'a real capacity still comes through');
 });
 
-// --- issue #15: the twelve edge cases from docs/research/query-engine.md, section 4 ---
+// --- the twelve edge cases from docs/research/query-engine.md, section 4 ---
 //
 // Standing at the room, so the walk is zero. Tuesday, 12:00, asking for one
 // minute, so the only thing that can remove a room is the arithmetic itself.
@@ -968,7 +968,7 @@ test('rows tie-break down to the room id, so two identical queries cannot reshuf
 });
 
 test('capacity breaks a tie the type cannot, toward the room one person asked for', () => {
-  // This used to run the other way, largest first. Issue #62 caught what that
+  // This used to run the other way, largest first. An earlier issue caught what that
   // costs on the real index: from the Oval on a Saturday, Independence Hall 100
   // and its 727 seats on row one.
   const rooms = [
@@ -1004,7 +1004,7 @@ test('capacity breaks a tie the type cannot, toward the room one person asked fo
 // --- the Registrar's general-assignment pool ---
 
 test('a general-assignment room outranks a departmental one at the same walk', () => {
-  // The case docs/BACKLOG.md's parked decision is about, and the one issue #89
+  // The case docs/BACKLOG.md's parked decision is about, and the one an earlier issue
   // asks for by name: same building, same window, same type, same seats, one on
   // the Registrar's general-assignment list and one not.
   const rooms = [
@@ -1283,7 +1283,7 @@ test('a screen full of unknown-hours rooms is countable, not disguised', () => {
 // read neither, so a list built by dropping the room-type filter was headed by
 // the same words as a list of ordinary classrooms: 20 computer labs, 12
 // conference rooms and a dental clinic under no sentence at all. That is issue
-// #90, and these are the tests that stop it coming back.
+// an earlier issue, and these are the tests that stop it coming back.
 //
 // Two things in that sentence are history now. The labs left OFFERABLE, so the
 // rung reaches conference rooms, a meeting room, a TV and radio facility and
@@ -1958,7 +1958,7 @@ test('shape drops exactly the rows past the walk bound, and names the nearest on
   // has to be found. The empty screen prints this number.
   assert.equal(out.beyond.nearest.walk, 13);
 
-  // Nothing beyond the bound reaches the screen, which is the whole of #60.
+  // Nothing beyond the bound reaches the screen.
   for (const row of out.rows) assert.ok(row.walk <= 12, `${row.id} is a ${row.walk} minute walk`);
   assert.equal(shape([], { maxWalk: 12 }).beyond.nearest, null);
   assert.equal(shape([], { maxWalk: 12 }).beyond.waiting.nearest, null);
@@ -2072,7 +2072,7 @@ test('shape holds the committed index to a walk you would actually make', () => 
   assert.equal(new Set(near.rows.slice(0, 10).map((r) => r.building)).size, 10);
   assert.ok(near.rows.every((r) => r.walk <= MAX_WALK));
 
-  // Issue #60, the screenshot. Downtown at 14:10 rank() hands back a 70 minute
+  // An earlier issue, the screenshot. Downtown at 14:10 rank() hands back a 70 minute
   // walk on row one, and the bound is what stops it. The room named on that row
   // is Jennings Hall 50 since the seat tiebreak flipped to fit-first; see the
   // note below the assertions, which is where the two rooms are pulled apart.

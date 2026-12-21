@@ -29,7 +29,7 @@
 //
 // Class cells are counted and thrown away. So is the Registrar's free text on
 // every booking: 23 of the 189 distinct labels in one week name a real person,
-// no heuristic separates those from the club names reliably, and issue #7
+// no heuristic separates those from the club names reliably, and an earlier issue
 // already settled the same question for instructors. Only the type code
 // survives. Nothing downstream wants the words.
 
@@ -412,7 +412,7 @@ export function parseRoom(html, facilityId, row, seenBuilding) {
       // never reaches the output. 23 of the 189 distinct labels on the week of
       // 08/31/2026 name a real person ("MTG - Dr X Training Mtg", "MTG - Office
       // Hours/<name>"), and no heuristic separates those from the org names
-      // reliably enough to trust. Issue #7 already settled the same question for
+      // reliably enough to trust. An earlier issue already settled the same question for
       // instructors on class meetings; this is that rule applied to events.
       //
       // Nothing downstream needs the words. A busy interval needs a room, a day

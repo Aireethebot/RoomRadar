@@ -726,7 +726,7 @@ export const ARROW_MIN_PX = 26;
 // js/engine.js, so the pill stated the time to walk a path 30% longer than the
 // straight line it was pinned to: the drawing and the label disagreed and the
 // reader had no way to tell which one to believe. The number still appears on
-// the row and on the room screen, where nothing contradicts it. Issue #75.
+// the row and on the room screen, where nothing contradicts it.
 export function drawTarget(ctx, { footprint, from, to }, basemap, view, viewport) {
   const dpr = viewport.dpr ?? 1;
   ctx.save();
@@ -866,7 +866,7 @@ export function drawPin(ctx, { at }, basemap, view, viewport) {
 // Anything that changes the picture from outside the loop calls wake().
 //
 // The loop this replaces re-requested a frame on its first line,
-// unconditionally, so it never stopped. Issue #75 counted it through a wrapped
+// unconditionally, so it never stopped. An earlier issue counted it through a wrapped
 // requestAnimationFrame on a settled screen with nothing selected and nothing
 // animating: 290 callbacks in 2 seconds, every one of them painting the same
 // picture, for as long as the app was open. A phone pays for that in heat.

@@ -1,6 +1,6 @@
 // Offline. The walking constants and the bias sitting under them.
 //
-// js/engine.js prints three figures in the comment above DETOUR, and #26 asks
+// js/engine.js prints three figures in the comment above DETOUR, and an earlier issue asks
 // for the pair to be changed or reaffirmed with a measured number written in.
 // The number written in is measured here, off the shipped footprints, so the
 // comment cannot go stale without a red test. That matters more than usual:
@@ -51,7 +51,7 @@ test('one straight-line metre is one second of ESTIMATED walk', () => {
   //
   // It is now the identity of the FALLBACK only. Where data/walk-graph.json
   // reaches, the metres are routed over pavement and DETOUR is not applied at
-  // all, which is the separation #115 asked for: geometry upstream in
+  // all, which is the separation an earlier issue asked for: geometry upstream in
   // walkMetres, pace here.
   assert.equal((DETOUR / WALK_MPM) * 60, 1);
   // And the rounding it survives, since walkMinutes ceils. Stated through the

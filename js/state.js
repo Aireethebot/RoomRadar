@@ -634,7 +634,7 @@ export function rankBuildings({ origin, buildings, counts, hoursFor, day, nowMin
   // of 96,768 closed lists, 2.08%, never by more than one place, and
   // scripts/test/screens.test.mjs asserts both figures.
   //
-  // It moved 2,836 of them until #115, and the drop is not a behaviour change:
+  // It moved 2,836 of them until an earlier issue, and the drop is not a behaviour change:
   // a row's metres are the metres WALKED now, which for the straight-line
   // fallback is the old distance times 1.30, so two buildings that rounded to
   // the same whole metre mostly no longer do. Fewer ties, fewer lists for this
@@ -788,7 +788,7 @@ export function unscheduledGate({ now, current, index, busyDay, opening, openNow
 // The ladder relaxes one constraint at a time and returns the rung that
 // produced the answer, and until this existed js/app.js read neither `rung` nor
 // `relaxed`, so a list built by dropping the room-type filter was headed by the
-// same words as a list of ordinary classrooms. That is issue #90.
+// same words as a list of ordinary classrooms.
 //
 // Every sentence is written against LADDER_QUORUM rather than against zero, and
 // that is the whole difficulty of the wording. A rung wins by finding THREE
@@ -1010,7 +1010,7 @@ export function windowPhrase(row, close, heldAt = null) {
 // every answer for the rest of the session from that one point. The whole
 // product is one number, `usable = window - walk - packup`, and the walk is
 // measured from a place the student leaves the moment they set off toward the
-// room, so the number was wrong by the time it mattered. Issue #87.
+// room, so the number was wrong by the time it mattered.
 //
 // A watch fixes that and breaks something else if it is left ungated, because
 // refresh() in js/app.js is written around a rule of its own: a list that
@@ -1032,7 +1032,7 @@ export const FOLLOW_M = 40;
 // 75 m coarse line says is a shape campus GPS really has.
 //
 // NOT MEASURED. No phone has been watched through a walk yet, which is the item
-// still open on #87, and this number is the one that would move if it were.
+// still open on an earlier issue, and this number is the one that would move if it were.
 export const FOLLOW_MS = 15000;
 
 // Whether a position off the watch is worth acting on. Both gates, and the
@@ -1162,7 +1162,7 @@ export function diagnosticsBlock(d) {
 }
 
 // The watch handle, as a state machine, because the handle was the one half of
-// #87 the tests could not reach.
+// an earlier issue the tests could not reach.
 //
 // followFix and followAction above are pure and were mutation-checked. The
 // lifecycle around them was not: it lived in js/app.js, which touches the DOM

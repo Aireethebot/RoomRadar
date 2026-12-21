@@ -275,7 +275,7 @@ test('a routed walk is never shorter than the straight line to the same door', (
 
 test('the committed graph stays small enough to ship', () => {
   // The whole app is 108 KB over the wire. This file is the single largest
-  // thing #115 could have added, and the number is the reason the geometry
+  // thing an earlier issue could have added, and the number is the reason the geometry
   // between two junctions is not in it.
   const gz = gzipSync(readFileSync(join(ROOT, 'data/walk-graph.json')), { level: 9 }).length;
   assert.ok(gz < 26 * 1024, `walk-graph.json is ${gz} B gzipped`);

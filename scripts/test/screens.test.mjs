@@ -108,7 +108,7 @@ const CAL = {
 };
 const CUR = { ...CURRENT, instruction: ['2026-08-10', '2026-12-09'] };
 
-// ------------------------------------------------------------------ #19 state
+// ------------------------------------------------------------------ state
 
 test('exam week refuses, and names the day it can answer again', () => {
   const s = resolveState({ now: at('2026-12-15'), current: CUR, index: CAL });
@@ -213,7 +213,7 @@ test('resolveState is pure: the same inputs twice give the same answer', () => {
   assert.deepEqual(resolveState(args), resolveState(args));
 });
 
-// ------------------------------------------------------------ #20 unscheduled
+// ------------------------------------------------------------ unscheduled
 
 test('the scheduled window is measured off the index when the build omits it', () => {
   // Re-measured on the shipped index after the published-hours rule cut it to
@@ -550,7 +550,7 @@ test('the app source assumes nothing about an unpublished door', () => {
 
 
 
-// ---------------------------------------------------------------- #18 the row
+// ---------------------------------------------------------------- the row
 
 test('a room with no later class says so, and never invents an end time', () => {
   const row = {
@@ -711,7 +711,7 @@ test('dev clock restoration retries a room link refused by the live date', () =>
   assert.match(seam, /refresh\(\);[\s\S]*openWantedRoom\(\)/);
 });
 
-// ------------------------------------------------------------ #17 the picker
+// ------------------------------------------------------------ the picker
 
 test('the picker list is the intersection of the harvest and buildings.json', () => {
   const counts = roomsPerBuilding(INDEX);
@@ -761,7 +761,7 @@ test('a picked origin ranks rooms from more than one building', () => {
 
 
 
-// -------------------------------------------------------- #24 diagnostics
+// -------------------------------------------------------- diagnostics
 
 const DIAG = {
   build: 'a3f9c21',
@@ -1022,7 +1022,7 @@ test('a stepped day inside the term gets its own first class', () => {
 
 // ---- the duration, and where the list says it
 
-// #85 took the four-chip radiogroup off the ranked list. It cost 61px of a
+// An earlier issue took the four-chip radiogroup off the ranked list. It cost 61px of a
 // 321px peeked sheet to keep asking a question that had already been answered,
 // and the room screen had already stopped showing it.
 //
@@ -1568,7 +1568,7 @@ test('the closed group breaks a distance tie on which door opens first', () => {
     }
   }
   assert.equal(lists, 96768);
-  // 2,836 before #115. A row's metres are the metres WALKED now, which for the
+  // 2,836 before an earlier change. A row's metres are the metres WALKED now, which for the
   // fallback is the straight line times 1.30, so two buildings that rounded to
   // the same whole metre no longer always do. Fewer distance ties means the
   // opensAt tie-break has fewer lists to break.

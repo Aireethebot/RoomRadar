@@ -404,7 +404,7 @@ const DECK_MAX = 120;
 // than its own list row, because the row has the packup buffer taken off and
 // the headline does not: github.com/Aireethebot/RoomRadar/issues/77. Shooting
 // one of those would put two different answers for one room at one minute into
-// the README, side by side. Once #77 is fixed the second row of the list
+// the README, side by side. Once an earlier issue is fixed the second row of the list
 // qualifies again, and the picture goes back to being the nearest room.
 async function choose(page) {
   await page.tapSelector('.opt[data-min="120"]');

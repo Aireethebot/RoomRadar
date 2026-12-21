@@ -154,7 +154,7 @@ test('a room with no weekday flag at all is dropped', () => {
 });
 
 test('a no-weekday row that DOES carry a clock window is counted apart', () => {
-  // Issue #33. Nine of these exist and they are real occupancy, so the count
+  // Nine of these exist and they are real occupancy, so the count
   // that matters is the timed one. A jump in it means the upstream shape moved.
   const c = newCounter();
   const dreese = meeting({
