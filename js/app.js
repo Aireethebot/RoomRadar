@@ -68,6 +68,7 @@ import {
   zoomBy,
 } from './map.js';
 import { bandFor, sideFor } from './sheet.js';
+import { nextTheme, savedTheme, setTheme, themeLabel } from './theme.js';
 
 const BASE = new URL('.', import.meta.url).pathname.replace(/js\/$/, '');
 
@@ -420,6 +421,10 @@ function paintHome() {
   state.best = best;
   const at = schedDate(now);
 
+  if (clockIsPinned()) {
+    const when = now.toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    rows.push(`<button type="button" class="when-pill" data-act="now"><span>Showing ${esc(when)}</span><span class="s">Back to now</span></button>`);
+  }
   const note = state.rankable ? panelNote(now) : '';
   if (note) rows.push(line(note));
 
@@ -463,6 +468,7 @@ function paintHome() {
   for (const el of list.querySelectorAll('[data-room]')) el.onclick = () => openRoom(el.dataset.room);
   for (const el of list.querySelectorAll('[data-code]')) el.onclick = () => openBuilding(el.dataset.code);
   list.querySelector('[data-act="pick"]')?.addEventListener('click', openPick);
+  list.querySelector('[data-act="now"]')?.addEventListener('click', () => useTime(null));
   measurePanel();
   nowLine(list);
   settle();
@@ -1035,6 +1041,70 @@ function attachMenu() {
   act('m-pick', openPick);
   act('m-recheck', () => refresh());
   act('m-about', openAbout);
+  act('m-when', openWhen);
+  let theme = savedTheme();
+  $('m-theme').textContent = themeLabel(theme);
+  // The theme item keeps the menu open, so a second tap can keep cycling.
+  $('m-theme').onclick = () => {
+    theme = nextTheme(theme);
+    setTheme(theme);
+    $('m-theme').textContent = themeLabel(theme);
+  };
+}
+
+// ------------------------------------------------------------ pick a time
+//
+// The same pinned clock dev mode uses, offered to everyone: "what will be free
+// at 10 on Tuesday" is a question students ask before they walk over.
+
+const pad2 = (n) => String(n).padStart(2, '0');
+const localInput = (d) =>
+  `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+
+function useTime(ms) {
+  pinClock(Number.isFinite(ms) ? ms : null);
+  if (state.screen !== "home") showHome();
+  refresh();
+}
+
+function quickTimes() {
+  const base = clockNow();
+  const out = [];
+  const at = (d, h, m = 0) => { const x = new Date(d); x.setHours(h, m, 0, 0); return x; };
+  const tomorrow = new Date(base); tomorrow.setDate(base.getDate() + 1);
+  out.push(['Tomorrow 10am', at(tomorrow, 10)]);
+  const monday = new Date(base); monday.setDate(base.getDate() + ((8 - base.getDay()) % 7 || 7));
+  out.push(['Next Monday 9am', at(monday, 9)]);
+  const teaching = state.classRooms?.teaching ?? state.rooms?.teaching;
+  if (Array.isArray(teaching) && teaching[0]) {
+    const first = new Date(`${teaching[0]}T12:00`);
+    if (first > base) out.push(['First day of term 11am', at(first, 11)]);
+  }
+  return out;
+}
+
+function openWhen() {
+  const dlg = $('when-dlg');
+  if (!dlg?.showModal) return;
+  const input = $('when-at');
+  input.value = localInput(clockNow());
+  const quick = $('when-quick');
+  quick.innerHTML = '';
+  for (const [label, date] of quickTimes()) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.onclick = () => { input.value = localInput(date); };
+    quick.append(b);
+  }
+  $('when-now').onclick = () => { dlg.close(); useTime(null); };
+  $('when-form').onsubmit = (e) => {
+    e.preventDefault();
+    const ms = new Date(input.value).getTime();
+    dlg.close();
+    if (Number.isFinite(ms)) useTime(ms);
+  };
+  dlg.showModal();
 }
 
 // ---------------------------------------------------------------- the watch

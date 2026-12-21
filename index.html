@@ -8,6 +8,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#07090c" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
+<script>try{var t=localStorage.getItem("roomradar.theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="manifest" href="/RoomRadar/manifest.webmanifest">
 <!-- With no icon link a browser asks the ORIGIN root for /favicon.ico, which
      belongs to another repo: a 404 on every load. -->
@@ -40,13 +41,20 @@
     color-scheme: dark;
   }
   @media (prefers-color-scheme: light) {
-    :root {
+  :root:not([data-theme="dark"]) {
       --bg: #f6f5f2; --bg0: rgba(246, 245, 242, 0); --fg: #111418; --muted: #5b6470; --faint: #7c858f;
       --line: #dfe2e6; --field: #ffffff; --body: #2a3038;
       --grid: #e4e6e9; --cls: #dfe2e7; --cls-fg: #2a3038; --free: #ffe3df; --free-fg: #c0291c;
       --scrim: rgba(17, 20, 24, .25);
       color-scheme: light;
     }
+}
+:root[data-theme="light"] {
+    --bg: #f6f5f2; --bg0: rgba(246, 245, 242, 0); --fg: #111418; --muted: #5b6470; --faint: #7c858f;
+    --line: #dfe2e6; --field: #ffffff; --body: #2a3038;
+    --grid: #e4e6e9; --cls: #dfe2e7; --cls-fg: #2a3038; --free: #ffe3df; --free-fg: #c0291c;
+    --scrim: rgba(17, 20, 24, .25);
+    color-scheme: light;
   }
   /* [hidden] has to win over every display rule below. */
   [hidden] { display: none !important; }
@@ -295,6 +303,35 @@
     .page .bar-top { padding-top: 12px; }
     .m-panel { right: calc(1.5rem + 12px); top: calc(1.5rem + 68px); }
   }
+
+  /* ------------------------------------------------------------- pick a time */
+  #when-dlg {
+    width: min(380px, calc(100vw - 32px)); padding: 20px; border-radius: 16px;
+    border: 1px solid var(--line); background: var(--field); color: var(--fg);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .35);
+  }
+  #when-dlg::backdrop { background: var(--scrim); }
+  #when-dlg h2 { margin: 0 0 4px; font-size: 19px; letter-spacing: -.01em; }
+  .when-sub { margin: 0 0 16px; color: var(--muted); font-size: 14px; line-height: 1.4; }
+  .when-field { display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .when-field input {
+    height: 46px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--fg); font-size: 16px; font-weight: 500; text-transform: none; letter-spacing: 0;
+  }
+  .when-quick { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 18px; }
+  .when-quick button {
+    height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line);
+    background: transparent; color: var(--fg); font-size: 13px; font-weight: 600;
+  }
+  .when-quick button:hover { background: var(--line); }
+  .when-actions { display: flex; gap: 8px; justify-content: flex-end; }
+  .when-go { background: var(--hot); border-color: var(--hot); color: #fff; }
+  #rows .when-pill {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
+    margin: 0 0 4px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--hot);
+    background: var(--free); color: var(--free-fg); font-size: 13px; font-weight: 700; text-align: left;
+  }
+  #rows .when-pill .s { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -379,9 +416,24 @@
   <div class="m-panel">
     <button type="button" class="m-item" id="m-pick">Set starting location</button>
     <button type="button" class="m-item" id="m-recheck">Check again</button>
+    <button type="button" class="m-item" id="m-when">Pick a day and time</button>
+    <button type="button" class="m-item" id="m-theme">Theme: Auto</button>
     <button type="button" class="m-item" id="m-about">What RoomRadar knows</button>
   </div>
 </div>
+
+<dialog id="when-dlg" aria-labelledby="when-h">
+  <form method="dialog" id="when-form">
+    <h2 id="when-h">Pick a day and time</h2>
+    <p class="when-sub">See which rooms are free then, like before a class or the first week of term.</p>
+    <label class="when-field"><span>When</span><input type="datetime-local" id="when-at" required></label>
+    <div class="when-quick" id="when-quick"></div>
+    <div class="when-actions">
+      <button type="button" class="btn" id="when-now">Back to now</button>
+      <button type="submit" class="btn when-go" id="when-go">Show rooms</button>
+    </div>
+  </form>
+</dialog>
 
 <!-- REMOVE AFTER ONE RELEASE. An app.js cached from before #85 reads #chips
      first thing on load, against the new page the old worker pairs it with,

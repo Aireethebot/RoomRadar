@@ -69,7 +69,11 @@ const LIGHT_QUERY = '(prefers-color-scheme: light)';
 
 // The palette for the scheme the device is in right now. Dark when there is no
 // window to ask, which is node.
+// A theme forced from the menu (<html data-theme>) wins over the device.
 export function schemePalette() {
+  const forced = globalThis.document?.documentElement?.dataset?.theme;
+  if (forced === 'light') return LIGHT_PALETTE;
+  if (forced === 'dark') return PALETTE;
   return globalThis.matchMedia?.(LIGHT_QUERY).matches ? LIGHT_PALETTE : PALETTE;
 }
 
@@ -77,10 +81,13 @@ export function schemePalette() {
 // can rebuild the basemap. Returns the unsubscribe.
 export function watchScheme(onChange) {
   const mq = globalThis.matchMedia?.(LIGHT_QUERY);
-  if (!mq?.addEventListener) return () => {};
   const fn = () => onChange(schemePalette());
-  mq.addEventListener('change', fn);
-  return () => mq.removeEventListener('change', fn);
+  globalThis.addEventListener?.('themechange', fn);
+  if (mq?.addEventListener) mq.addEventListener('change', fn);
+  return () => {
+    globalThis.removeEventListener?.('themechange', fn);
+    mq?.removeEventListener?.('change', fn);
+  };
 }
 
 // The tightest view the app ever shows, and the one the raster has to support.

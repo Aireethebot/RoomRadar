@@ -41,6 +41,26 @@
           "why": "Same cell, same reasoning as monday."
         }
       }
+    },
+    "winter-break-classroom-pool-building-schedule-2026-2027": {
+      "CL": {
+        "monday": {
+          "value": "7am-10pm",
+          "why": "The page prints \"7am-10 pm\" (Monday) and \"7am- 10 pm\" (Tuesday to Thursday): the pm is there, split from the hour by a space the parser does not accept. Read straight off the cell."
+        },
+        "tuesday": {
+          "value": "7am-10pm",
+          "why": "Same cell, same reasoning as monday."
+        },
+        "wednesday": {
+          "value": "7am-10pm",
+          "why": "Same cell, same reasoning as monday."
+        },
+        "thursday": {
+          "value": "7am-10pm",
+          "why": "Same cell, same reasoning as monday."
+        }
+      }
     }
   }
 }
